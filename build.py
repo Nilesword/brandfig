@@ -150,14 +150,13 @@ def head(title, desc, path='/', ld=''):
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://getbrandfig.com/img/og.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="preload" href="/fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/geist-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/site.css?v={CSS_V}" />
 {ld}</head>
 <body>
 <header class="bar"><nav class="nav wrap">
-  <a class="mark" href="/"><img src="/img/wordmark.svg" alt="Brandfig"></a>
+  <a class="mark" href="/"><img src="/img/wordmark.svg" width="124" height="32" alt="Brandfig"></a>
   <div class="links">
     <details class="menu"><summary{' class="here"' if active else ''}>Tools<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="drop">{TOOLMENU}</div></details>
@@ -177,18 +176,18 @@ BUTTONS_SOON = BUTTONS[:-6] + '<span class="btn soon" aria-label="Adobe Illustra
 FOOTER = f'''<footer class="footer wrap">
   <div class="cta"><h2>Brand work, automated.</h2><p class="lead">Try every tool free for 3 days. Cancel anytime.</p>{BUTTONS}</div>
   <div class="cols">
-    <div class="brand"><img src="/img/wordmark.svg" alt="Brandfig"><p>Automation for brand designers, inside Figma.</p><a href="mailto:contact@getbrandfig.com">contact@getbrandfig.com</a></div>
-    <div><h4>Tools</h4>{''.join(f'<a href="/{t[0]}/">{t[1]}</a>' for t in TOOLS)}</div>
-    <div><h4>Product</h4><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="{FIGMA}">Figma Community</a><a href="/guides/">Guides</a></div>
-    <div><h4>Follow</h4><a href="https://www.instagram.com/getbrandfig/">Instagram</a><a href="https://www.threads.net/@getbrandfig">Threads</a></div>
-    <div><h4>Legal</h4><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refund.html">Refunds</a></div>
+    <div class="brand"><img src="/img/wordmark.svg" width="124" height="32" alt="Brandfig"><p>Automation for brand designers, inside Figma.</p><a href="mailto:contact@getbrandfig.com">contact@getbrandfig.com</a></div>
+    <div><p class="ct">Tools</p>{''.join(f'<a href="/{t[0]}/">{t[1]}</a>' for t in TOOLS)}</div>
+    <div><p class="ct">Product</p><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="{FIGMA}">Figma Community</a><a href="/guides/">Guides</a></div>
+    <div><p class="ct">Follow</p><a href="https://www.instagram.com/getbrandfig/">Instagram</a><a href="https://www.threads.net/@getbrandfig">Threads</a><a href="https://www.linkedin.com/company/brandfig">LinkedIn</a></div>
+    <div><p class="ct">Legal</p><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refund.html">Refunds</a></div>
   </div>
   <div class="bottom"><span>© 2026 Brandfig</span><span>Made by Nilesh Shukla (Nilesword)</span></div>
 </footer>
 '''
 
 def loop(key, label, lazy=True):
-    return (f'<div class="loop"><video muted loop playsinline preload="none" poster="/img/loops/{key}.jpg" data-src="/img/loops/{key}.mp4" '
+    return (f'<div class="loop"><video muted loop playsinline preload="none" poster="/img/loops/{key}.webp" data-src="/img/loops/{key}.mp4" '
             f'aria-label="{label}"></video></div>')
 
 SCRIPT = '''<script>
@@ -230,7 +229,7 @@ import json, re
 def ldjson(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>' + chr(10)
 APP = {
-  '@type': 'SoftwareApplication', 'name': 'Brandfig', 'url': SITE + '/',
+  '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Brandfig', 'url': SITE + '/',
   'applicationCategory': 'DesignApplication', 'operatingSystem': 'Figma (web, macOS, Windows)',
   'description': SEO['/'][1], 'image': SITE + '/img/og.jpg', 'downloadUrl': FIGMA, 'installUrl': FIGMA,
   'featureList': ['Logo construction lines, circles and anchors', 'Base grids', 'Clear space and minimum sizes', 'Lockup guides',
@@ -238,22 +237,27 @@ APP = {
   'offers': [
     {'@type': 'Offer', 'name': 'Monthly', 'price': '7', 'priceCurrency': 'USD', 'url': MONTHLY.replace('&amp;', '&'), 'description': '3-day free trial, then billed monthly'},
     {'@type': 'Offer', 'name': 'Yearly', 'price': '56', 'priceCurrency': 'USD', 'url': YEARLY.replace('&amp;', '&'), 'description': '3-day free trial, then billed yearly'}],
-  'publisher': {'@type': 'Organization', 'name': 'Brandfig', 'url': SITE + '/', 'logo': SITE + '/img/apple-touch-icon.png', 'email': 'contact@getbrandfig.com',
-                'sameAs': [FIGMA, 'https://www.instagram.com/getbrandfig/', 'https://www.threads.net/@getbrandfig']},
+  'publisher': {'@id': SITE + '/#org'}, 'author': {'@id': SITE + '/#nilesh'},
 }
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Brandfig', 'url': SITE + '/', 'logo': SITE + '/img/apple-touch-icon.png',
+       'email': 'contact@getbrandfig.com', 'founder': {'@id': SITE + '/#nilesh'},
+       'sameAs': [FIGMA, 'https://www.instagram.com/getbrandfig/', 'https://www.threads.net/@getbrandfig', 'https://www.linkedin.com/company/brandfig']}
+PERSON = {'@type': 'Person', '@id': SITE + '/#nilesh', 'name': 'Nilesh Shukla', 'alternateName': 'Nilesword', 'jobTitle': 'Brand designer', 'worksFor': {'@id': SITE + '/#org'}}
 def faq_ld(items):
     return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}} for q, a in items]}
 def faq_html(items):
     return '<div class="faq">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div>'
 def home_ld():
     faq = faq_ld(FAQ)
-    site = {'@type': 'WebSite', 'name': 'Brandfig', 'url': SITE + '/'}
-    return ldjson({'@context': 'https://schema.org', '@graph': [site, APP, faq]})
+    site = {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Brandfig', 'url': SITE + '/', 'publisher': {'@id': SITE + '/#org'}}
+    return ldjson({'@context': 'https://schema.org', '@graph': [site, ORG, PERSON, APP, faq]})
 def tool_ld(key, name):
     crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Brandfig', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': name, 'item': f'{SITE}/{key}/'}]}
-    return ldjson({'@context': 'https://schema.org', '@graph': [crumbs, faq_ld(PAGES[key]['faq'])]})
+    page = {'@type': 'WebPage', '@id': f'{SITE}/{key}/', 'url': f'{SITE}/{key}/', 'name': SEO[key][0], 'description': SEO[key][1],
+            'about': {'@id': SITE + '/#app'}, 'isPartOf': {'@id': SITE + '/#site'}}
+    return ldjson({'@context': 'https://schema.org', '@graph': [page, crumbs, faq_ld(PAGES[key]['faq'])]})
 
 def home():
     tabs = ''.join(
@@ -279,7 +283,7 @@ def home():
   <div class="steps">
     <div class="step"><div class="art"><div class="sel"><i></i><i></i><i></i><i></i>{PINWHEEL}<b>Mark</b></div></div><h3>Select your logo</h3><p>Pick the mark, the logotype or a frame on the canvas.</p></div>
     <div class="step"><div class="art"><div class="picks">{picks}</div></div><h3>Choose what to make</h3><p>Construction, a grid, a concept deck, guidelines or the export.</p></div>
-    <div class="step"><div class="art paper"><img src="/img/steps/construction.jpg" alt="Construction drawn on the ET Robotics mark" loading="lazy"></div><h3>Get editable layers</h3><p>Brandfig draws it in Figma. Change anything, it stays yours.</p></div>
+    <div class="step"><div class="art paper"><img src="/img/steps/construction.jpg" width="512" height="512" alt="Construction drawn on the ET Robotics mark" loading="lazy"></div><h3>Get editable layers</h3><p>Brandfig draws it in Figma. Change anything, it stays yours.</p></div>
   </div>
 </section>
 
@@ -345,7 +349,12 @@ def tool(t):
   <div class="head"><h2>Questions, answered.</h2></div>
   {faq_html(p['faq'])}
 </section>
-''' + FOOTER + SCRIPT + TAIL
+{tool_guides(key)}''' + FOOTER + SCRIPT + TAIL
+def tool_guides(key):
+    gs = [g for g in GUIDES if g['tool'] == key]
+    if not gs: return ''
+    return ('<section class="block wrap library">\n  <div class="head"><h2>Guides</h2></div>\n  <div class="guides">'
+            + ''.join(guide_card(g, 'h3') for g in gs) + '</div>\n</section>\n')
 
 # ---------- guides: plain answers to what designers search for
 GUIDES = [{
@@ -790,7 +799,10 @@ def guides_index():
     crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Brandfig', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': SITE + '/guides/'}]}
-    return head(title, desc, '/guides/', ldjson({'@context': 'https://schema.org', '@graph': [crumbs]})) + f'''
+    coll = {'@type': 'CollectionPage', '@id': SITE + '/guides/', 'name': 'Brandfig guides', 'description': desc, 'url': SITE + '/guides/', 'publisher': {'@id': SITE + '/#org'},
+            'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i+1, 'url': f"{SITE}/guides/{g['slug']}/", 'name': g['h1']}
+                                                                     for i, g in enumerate(g for c in used for g in GUIDES if g['cat'] == c)]}}
+    return head(title, desc, '/guides/', ldjson({'@context': 'https://schema.org', '@graph': [coll, crumbs, ORG]})) + f'''
 <section class="tool-hero wrap">
   <h1><span class="eyebrow">Guides</span> Logo and brand design in Figma.</h1>
 </section>
@@ -821,8 +833,9 @@ def guide(g):
     more = ''.join(guide_card(o, 'h3') for o in sorted((o for o in GUIDES if o is not g), key=lambda o: o['tool'] != g['tool'])[:3])
     art = {'@type': 'Article', 'headline': g['h1'], 'description': g['desc'], 'image': f"{SITE}/img/covers/{g['slug']}.jpg", 'mainEntityOfPage': url,
            'datePublished': g['published'], 'dateModified': g['modified'],
-           'author': {'@type': 'Person', 'name': 'Nilesh Shukla'}, 'publisher': {'@type': 'Organization', 'name': 'Brandfig', 'url': SITE + '/'}}
-    ld = ldjson({'@context': 'https://schema.org', '@graph': [art, crumbs, faq_ld(g['faq'])]})
+           'articleSection': g['cat'], 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/guides/'},
+           'author': {'@id': SITE + '/#nilesh'}, 'publisher': {'@id': SITE + '/#org'}}
+    ld = ldjson({'@context': 'https://schema.org', '@graph': [art, crumbs, faq_ld(g['faq']), ORG, PERSON]})
     return head(g['title'], g['desc'], f"/guides/{g['slug']}/", ld).replace(SITE + '/img/og.jpg', f"{SITE}/img/covers/{g['slug']}.jpg") + f'''
 <article class="article wrap">
   <a class="eyebrow" href="/guides/#{cat_id(g['cat'])}">{g['cat']}</a>
@@ -845,6 +858,13 @@ if __name__ == '__main__':
     for t in TOOLS:
         os.makedirs(t[0], exist_ok=True)
         open(f'{t[0]}/index.html', 'w', encoding='utf-8').write(tool(t))
+    open('404.html', 'w', encoding='utf-8').write(head('Page not found · Brandfig', 'This page doesn’t exist. Try the tools or the guides.', '/404.html')
+        .replace('<meta name="viewport"', '<meta name="robots" content="noindex" />\n<meta name="viewport"') + '''
+<section class="tool-hero wrap">
+  <h1><span class="eyebrow">404</span> This page doesn’t exist.</h1>
+  <p class="lead">It may have moved. Start from the <a href="/">home page</a>, a <a href="/logo/">tool</a> or the <a href="/guides/">guides</a>.</p>
+</section>
+''' + FOOTER + SCRIPT + TAIL)
     os.makedirs('guides', exist_ok=True)
     open('guides/index.html', 'w', encoding='utf-8').write(guides_index())
     for g in GUIDES:
@@ -852,10 +872,22 @@ if __name__ == '__main__':
         open(f"guides/{g['slug']}/index.html", 'w', encoding='utf-8').write(guide(g))
     import datetime
     today = datetime.date.today().isoformat()
-    LEGAL_DATE = '2026-10-29'   # last time the legal pages changed
     urls = ['/'] + [f'/{t[0]}/' for t in TOOLS] + ['/guides/'] + [f"/guides/{g['slug']}/" for g in GUIDES] + ['/terms.html', '/privacy.html', '/refund.html']
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f'  <url><loc>{SITE}{u}</loc><lastmod>{LEGAL_DATE if u.endswith('.html') else today}</lastmod></url>' for u in urls] + ['</urlset>', '']
+    import hashlib, subprocess
+    seen = json.load(open('notes/lastmod.json', encoding='utf-8')) if os.path.exists('notes/lastmod.json') else {}
+    def lastmod(u):
+        f = u.lstrip('/') + ('index.html' if u.endswith('/') else '')
+        body = re.sub(r'\?v=[0-9a-f]+', '', open(f, encoding='utf-8').read())
+        hsh = hashlib.sha1(body.encode()).hexdigest()[:12]
+        if u not in seen:                               # first run: the date of its last commit
+            d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', f], capture_output=True, text=True).stdout.strip()
+            seen[u] = [hsh, d or today]
+        elif seen[u][0] != hsh:
+            seen[u] = [hsh, today]
+        return seen[u][1]
+    sm += [f'  <url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>' for u in urls] + ['</urlset>', '']
+    json.dump(seen, open('notes/lastmod.json', 'w', encoding='utf-8'), indent=1)
     open('sitemap.xml', 'w', encoding='utf-8').write(chr(10).join(sm))
     open('robots.txt', 'w', encoding='utf-8').write(chr(10).join(['User-agent: *', 'Allow: /', 'Disallow: /notes/', '', f'Sitemap: {SITE}/sitemap.xml', '']))
     print('built: index.html, ' + ', '.join(f'{t[0]}/' for t in TOOLS))

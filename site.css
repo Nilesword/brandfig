@@ -1,5 +1,8 @@
 /* getbrandfig.com v2. Built from the Figma design (lab file, page "Website · v2"); notes in README.md.
    Flat colour only (no glows, gradients or shadows), Geist only, letter spacing 0, space instead of rules. */
+@font-face { font-family: Geist; font-weight: 400; font-display: swap; src: url(/fonts/geist-400.woff2) format("woff2"); }
+@font-face { font-family: Geist; font-weight: 500; font-display: swap; src: url(/fonts/geist-500.woff2) format("woff2"); }
+@font-face { font-family: Geist; font-weight: 600; font-display: swap; src: url(/fonts/geist-600.woff2) format("woff2"); }
 :root {
   --ink: #0a0a0c; --text: #ededea; --quiet: #8b8b93; --ghost: #5c5c64; --blue: #133fff; --card: #141418; --raised: #1c1c20;
   --edge: max(32px, calc(50% - 600px)); --panel-w: 360px; --slide-w: 480px; --gap: 24px;
@@ -57,7 +60,7 @@ img, video { display: block; max-width: 100%; }
 .figlogo { width: 14px; height: 21px; flex: none; }
 .btn.soon { background: var(--card); color: var(--quiet); padding: 15px 28px 15px 20px; cursor: default; }
 .btn.soon .ai { width: 26px; height: 26px; border-radius: 6px; background: #330000; color: #ff9a00; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
-.btn.soon small { font-size: 14px; font-weight: 400; color: var(--ghost); }
+.btn.soon small { font-size: 14px; font-weight: 400; color: var(--quiet); }
 .buttons { display: flex; flex-wrap: wrap; gap: 16px; }
 
 /* type */
@@ -87,10 +90,10 @@ section.block { padding-top: 160px; }
 .step .art { height: 200px; border-radius: 12px; background: var(--raised); position: relative; overflow: hidden; display: grid; place-items: center; margin-bottom: 12px; }
 .step h3 { font-weight: 600; font-size: 20px; }
 .step p { color: var(--quiet); font-size: 16px; }
-.sel { position: relative; width: 136px; height: 136px; border: 2px solid #0d99ff; display: grid; place-items: center; }
-.sel i { position: absolute; width: 10px; height: 10px; background: #fff; border: 1.5px solid #0d99ff; }
+.sel { position: relative; width: 136px; height: 136px; border: 2px solid #0a6cc7; display: grid; place-items: center; }
+.sel i { position: absolute; width: 10px; height: 10px; background: #fff; border: 1.5px solid #0a6cc7; }
 .sel i:nth-child(1) { left: -6px; top: -6px; } .sel i:nth-child(2) { right: -6px; top: -6px; } .sel i:nth-child(3) { left: -6px; bottom: -6px; } .sel i:nth-child(4) { right: -6px; bottom: -6px; }
-.sel b { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #0d99ff; color: #fff; font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: 4px; }
+.sel b { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #0a6cc7; color: #fff; font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: 4px; }
 .picks { display: flex; gap: 8px; }
 .picks span { display: grid; justify-items: center; gap: 10px; font-size: 11px; font-weight: 500; color: var(--quiet); }
 .picks i { width: 52px; height: 52px; border-radius: 12px; background: #2a2a30; display: grid; place-items: center; }
@@ -139,7 +142,7 @@ section.block { padding-top: 160px; }
 .footer .cta { display: grid; gap: 24px; }
 .footer .cta h2 { font-size: 56px; }
 .cols { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 32px; }
-.cols h4 { font-weight: 500; font-size: 14px; color: var(--quiet); margin-bottom: 14px; }
+.cols .ct { font-weight: 500; font-size: 14px; color: var(--quiet); margin-bottom: 14px; }
 .cols a { display: block; font-size: 15px; padding: 3px 0; }
 .cols a:hover { color: #fff; }
 .cols .brand img { height: 32px; margin-bottom: 16px; }
@@ -188,7 +191,7 @@ section.block { padding-top: 160px; }
 .article p + p, .article ul + p, .article ol + p, .article p + ol, .article p + ul, .article .loop + p { margin-top: 16px; }
 .article ul, .article ol { padding-left: 22px; display: grid; gap: 10px; }
 .article b { color: var(--text); font-weight: 500; }
-.article p a, .article li a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.tool-hero .lead a, .article p a, .article li a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .article .loop { margin: 32px 0; }
 .article table { width: 100%; border-collapse: collapse; text-align: left; }
 .article th { font-weight: 500; font-size: 15px; color: var(--quiet); padding: 0 20px 10px 0; }

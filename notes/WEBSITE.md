@@ -200,3 +200,16 @@ is untouched until the owner says to ship; nothing committed.
   from the film guide (brandfig-video/assets/features/et-guide-4..6); clear-space.svg is drawn with the plugin's drawClearSpace() measurements.
 - Guide covers: 1:1, drawn by `notes/covers.py`. Rules, list and how to add one: `notes/GUIDE-COVERS.md`.
 - Categories: `cat` on each guide, order in `CATS`; a category shows once it has a guide. Filter on /guides/, linkable (`/guides/#logo-files`).
+
+## SEO, third pass (2026-11-30)
+- Lighthouse before (live, mobile): home 88 performance / 94 accessibility, first paint 2.7 s. After (local): 95 / 100, first paint 1.2 s.
+- Geist is self-hosted (`fonts/`, copied from the plugin) and preloaded; no Google Fonts request on generated pages.
+  The hand-written legal pages still load Google Fonts (they use the old `style.css` with Geist Mono).
+- Loop posters are `.webp` (30 to 60 KB, were 100 to 180 KB jpg). Images carry width and height.
+- Footer column titles are `<p class="ct">`, not h4 (heading order). Contrast fixes: "Coming soon" text, selection label blue `#0a6cc7`.
+- Structured data: one Organization (`/#org`) and Person (`/#nilesh`) that every page points to; WebPage on tool pages;
+  CollectionPage + ItemList on /guides/; Article has the cover, section and language. LinkedIn added to sameAs and the footer.
+- Tool pages end with their guides (Logo, Guidelines, Export). `404.html` (noindex) links home, tools and guides.
+- Sitemap dates are honest: `notes/lastmod.json` keeps a hash per page; the date moves only when the page's content changes.
+- Legal pages got a description and canonical link. Their nav still has old anchors (#features, #how), not fixed.
+- Not fixable on GitHub Pages: cache lifetime (10 min) and compression settings. Cloudflare in front would fix both.
