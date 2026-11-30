@@ -1,10 +1,10 @@
 {
  "/": [
   "cdf20ff17dbf",
-  "2026-11-30"
+  "2026-12-01"
  ],
  "/logo/": [
-  "1e644e85799a",
+  "5f617c8f31ad",
   "2026-12-01"
  ],
  "/concepts/": [
@@ -20,28 +20,28 @@
   "2026-12-01"
  ],
  "/export/": [
-  "09ea5d7e34e8",
-  "2026-11-30"
+  "d35739bdf3aa",
+  "2026-12-01"
  ],
  "/guides/": [
-  "1552699d5ca1",
+  "503cf4732300",
   "2026-12-01"
  ],
  "/guides/export-logo-files-from-figma/": [
-  "959d4721a995",
-  "2026-11-30"
+  "1dd46b0ea396",
+  "2026-12-01"
  ],
  "/guides/logo-construction-grid-in-figma/": [
-  "33acba7d56d7",
+  "f89a9b5115b4",
   "2026-12-01"
  ],
  "/guides/client-logo-package/": [
-  "43795a1d955d",
-  "2026-11-30"
+  "b6f546641b6f",
+  "2026-12-01"
  ],
  "/guides/logo-clear-space-and-minimum-size/": [
-  "7afc580e28be",
-  "2026-11-30"
+  "7d4f7e7419a1",
+  "2026-12-01"
  ],
  "/guides/what-to-include-in-brand-guidelines/": [
   "f9a757ed7524",
@@ -69,6 +69,22 @@
  ],
  "/guides/brand-book-in-figma/": [
   "14046411e415",
+  "2026-12-01"
+ ],
+ "/guides/logo-lockup-in-figma/": [
+  "88d7a24f2302",
+  "2026-12-01"
+ ],
+ "/guides/logo-file-formats/": [
+  "77c2aa30c49d",
+  "2026-12-01"
+ ],
+ "/guides/which-logo-grid-to-use/": [
+  "55c9494472a6",
+  "2026-12-01"
+ ],
+ "/illustrator/": [
+  "226bda864fcf",
   "2026-12-01"
  ]
 }

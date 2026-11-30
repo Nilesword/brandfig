@@ -5,6 +5,13 @@
 MONTHLY = 'https://checkout.dodopayments.com/buy/pdt_0Nobm5F51QuNxu7qwlBDT?quantity=1&amp;redirect_url=https://getbrandfig.com'
 YEARLY = 'https://checkout.dodopayments.com/buy/pdt_0NobmzpvQTNbngnL3Y2Li?quantity=1&amp;redirect_url=https://getbrandfig.com'
 FIGMA = 'https://www.figma.com/community/plugin/1686542100112642893'
+# ---------- Illustrator launch. Off until launch day: then set AI_LIVE = True and AI_DOWNLOAD (see notes/ILLUSTRATOR-LAUNCH.md).
+#   Preview it without changing the file:  BRANDFIG_AI=1 python build.py   (build again without it before committing)
+import os as _os
+AI_LIVE = False or _os.environ.get('BRANDFIG_AI') == '1'
+AI_DOWNLOAD = '/download/'        # where the installer is downloaded from; replace with the real file or page
+AI_VERSIONS = 'Adobe Illustrator 2024 and newer'
+AI_PLATFORMS = ''                 # e.g. 'Windows and macOS'; left out of the copy while empty
 # stylesheet version: changes whenever site.css does, so browsers never use a stale copy
 import hashlib
 CSS_V = hashlib.md5(open('site.css', 'rb').read()).hexdigest()[:8]
@@ -56,8 +63,13 @@ TOOLS = [
 # ---------- search: titles and descriptions carry the words people search for; the visible copy stays in the brand voice
 SITE = 'https://getbrandfig.com'
 SEO = {
-  '/': ('Brandfig: Logo construction and brand guidelines plugin for Figma',
-        'Brandfig is a Figma plugin for brand designers. Draw logo construction grids, build concept decks and brand guidelines, and export every logo file in one go.'),
+  '/': (('Brandfig: Logo construction and brand guidelines plugin for Figma and Illustrator',
+         'Brandfig is a plugin for brand designers in Figma and Adobe Illustrator. Draw logo construction grids, build concept decks and brand guidelines, and export every logo file.')
+        if AI_LIVE else
+        ('Brandfig: Logo construction and brand guidelines plugin for Figma',
+         'Brandfig is a Figma plugin for brand designers. Draw logo construction grids, build concept decks and brand guidelines, and export every logo file in one go.')),
+  'illustrator': ('Logo construction and brand guidelines plugin for Illustrator · Brandfig',
+                  'Brandfig for Adobe Illustrator: logo construction grids, concept decks, brand guidelines, bento grids and logo export, as editable Illustrator artwork.'),
   'logo': ('Logo construction plugin for Figma: grid generator · Brandfig',
            'A logo construction plugin for Figma. Draw construction lines, circles and anchors from your real vector paths, plus base grids, clear space and lockups.'),
   'concepts': ('Logo concept presentation templates for Figma · Brandfig',
@@ -128,7 +140,7 @@ def toolmenu(active=None):
     return ''.join(f'<a class="item{" on" if t[0] == active else ""}" href="/{t[0]}/"{" aria-current=\"page\"" if t[0] == active else ""}><span class="ic">{icon(t[6])}</span><span><b>{t[1]}</b><small>{t[4]}</small></span></a>' for t in TOOLS)
 
 def head(title, desc, path='/', ld=''):
-    active = path.strip('/') if path.strip('/') in SEO else None
+    active = path.strip('/') if path.strip('/') in [t[0] for t in TOOLS] else None
     TOOLMENU = toolmenu(active)
     return f'''<!doctype html>
 <html lang="en">
@@ -172,14 +184,16 @@ def head(title, desc, path='/', ld=''):
 '''
 
 BUTTONS = f'''<div class="buttons"><a class="btn primary" href="{MONTHLY}">Start free trial</a><a class="btn ghost" href="{FIGMA}">{FIGLOGO}Get it on Figma</a></div>'''
-BUTTONS_SOON = BUTTONS[:-6] + '<span class="btn soon" aria-label="Adobe Illustrator, coming soon"><span class="ai" aria-hidden="true">Ai</span>Adobe Illustrator<small>Coming soon</small></span></div>'
+AI_ICON = '<span class="ai" aria-hidden="true">Ai</span>'
+BUTTONS_SOON = BUTTONS[:-6] + (f'<a class="btn ghost ai-btn" href="/illustrator/">{AI_ICON}Get it for Illustrator</a></div>' if AI_LIVE else
+                               f'<span class="btn soon" aria-label="Adobe Illustrator, coming soon">{AI_ICON}Adobe Illustrator<small>Coming soon</small></span></div>')
 
 FOOTER = f'''<footer class="footer wrap">
   <div class="cta"><h2>Brand work, automated.</h2><p class="lead">Try every tool free for 3 days. Cancel anytime.</p>{BUTTONS}</div>
   <div class="cols">
-    <div class="brand"><img src="/img/wordmark.svg" width="124" height="32" alt="Brandfig"><p>Automation for brand designers, inside Figma.</p><a href="mailto:contact@getbrandfig.com">contact@getbrandfig.com</a></div>
+    <div class="brand"><img src="/img/wordmark.svg" width="124" height="32" alt="Brandfig"><p>Automation for brand designers, inside {'Figma and Illustrator' if AI_LIVE else 'Figma'}.</p><a href="mailto:contact@getbrandfig.com">contact@getbrandfig.com</a></div>
     <div><p class="ct">Tools</p>{''.join(f'<a href="/{t[0]}/">{t[1]}</a>' for t in TOOLS)}</div>
-    <div><p class="ct">Product</p><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="{FIGMA}">Figma Community</a><a href="/guides/">Guides</a></div>
+    <div><p class="ct">Product</p><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="{FIGMA}">Figma Community</a>{'<a href="/illustrator/">Illustrator</a>' if AI_LIVE else ''}<a href="/guides/">Guides</a></div>
     <div><p class="ct">Follow</p><a href="https://www.instagram.com/getbrandfig/">Instagram</a><a href="https://www.threads.net/@getbrandfig">Threads</a><a href="https://www.linkedin.com/company/brandfig">LinkedIn</a></div>
     <div><p class="ct">Legal</p><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refund.html">Refunds</a></div>
   </div>
@@ -223,7 +237,8 @@ FAQ = [
   ('How many computers can I use?', 'One key works on two computers. Teams need one license per designer.'),
   ('Does my work leave Figma?', 'No. Everything runs inside Figma on your computer. The only thing it checks online is your license. See the <a href="/privacy.html">privacy policy</a>.'),
   ('Can I get a refund?', 'Payments aren’t refunded, except duplicate charges or where the law requires it. Try it free for 3 days first. See the <a href="/refund.html">refund policy</a>.'),
-  ('Is it coming to Illustrator?', 'Yes, the Illustrator version is in the works.'),
+  (('Does it work in Illustrator?', f'Yes. The same tools run in {AI_VERSIONS}, and one license covers both apps. See <a href="/illustrator/">Brandfig for Illustrator</a>.')
+   if AI_LIVE else ('Is it coming to Illustrator?', 'Yes, the Illustrator version is in the works.')),
 ]
 
 import json, re
@@ -231,7 +246,7 @@ def ldjson(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>' + chr(10)
 APP = {
   '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Brandfig', 'url': SITE + '/',
-  'applicationCategory': 'DesignApplication', 'operatingSystem': 'Figma (web, macOS, Windows)',
+  'applicationCategory': 'DesignApplication', 'operatingSystem': ('Figma (web, macOS, Windows); ' + AI_VERSIONS) if AI_LIVE else 'Figma (web, macOS, Windows)',
   'description': SEO['/'][1], 'image': SITE + '/img/og.jpg', 'downloadUrl': FIGMA, 'installUrl': FIGMA,
   'featureList': ['Logo construction lines, circles and anchors', 'Base grids', 'Clear space and minimum sizes', 'Lockup guides',
                   'Logo concept presentations', 'Brand guidelines with PDF export', 'Bento grids', 'Logo export in AI, EPS, PDF, SVG, PNG and JPG'],
@@ -248,6 +263,55 @@ def faq_ld(items):
     return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}} for q, a in items]}
 def faq_html(items):
     return '<div class="faq">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div>'
+AI_TOOLS = [
+  ('Logo', 'Construction lines, circles, anchors and handles from your paths, seven base grids, clear space and lockup guides, drawn as editable paths.'),
+  ('Concepts', 'Up to six concepts in a presentation. Each page is an artboard, and the deck is its own Illustrator document.'),
+  ('Guidelines', 'Twelve templates built from your logos, colours and type, as a document of artboards, ready to save as one PDF.'),
+  ('Bento', 'Fills the active artboard with a bento grid of your brand, in Even, Feature or Brick.'),
+  ('Export', 'AI, EPS, PDF, SVG, PNG and JPG in every colour version, from Illustrator’s own export, sorted into one zip.'),
+]
+AI_FAQ = [
+  ('Which Illustrator versions does Brandfig support?', f'{AI_VERSIONS}.' + (f' It runs on {AI_PLATFORMS}.' if AI_PLATFORMS else '')),
+  ('Do I need a separate license for Illustrator?', 'No. One Brandfig license covers Figma and Illustrator, on up to two computers.'),
+  ('Where do I find Brandfig in Illustrator?', 'After installing, open Window, Extensions, Brandfig.'),
+  ('Is the artwork editable?', 'Yes. Everything Brandfig draws is normal Illustrator artwork: paths, groups, text and artboards.'),
+  ('Does it work the same as in Figma?', 'The tools and settings are the same. Pages become artboards, and presentations and guidelines open as their own documents.'),
+]
+def illustrator():
+    cards = ''.join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in AI_TOOLS)
+    req = AI_VERSIONS + (f', on {AI_PLATFORMS}' if AI_PLATFORMS else '')
+    app = dict(APP, **{'@id': SITE + '/illustrator/#app', 'name': 'Brandfig for Adobe Illustrator', 'url': SITE + '/illustrator/',
+               'operatingSystem': AI_VERSIONS, 'description': SEO['illustrator'][1], 'downloadUrl': SITE + AI_DOWNLOAD if AI_DOWNLOAD.startswith('/') else AI_DOWNLOAD})
+    app.pop('installUrl', None)
+    crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Brandfig', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Illustrator', 'item': SITE + '/illustrator/'}]}
+    ld = ldjson({'@context': 'https://schema.org', '@graph': [app, crumbs, faq_ld(AI_FAQ), ORG, PERSON]})
+    return head(*SEO['illustrator'], '/illustrator/', ld) + f'''
+<section class="tool-hero wrap">
+  <h1><span class="eyebrow">Logo construction and brand guidelines plugin for Illustrator</span> Brandfig, in Illustrator.</h1>
+  <p class="lead">The same five tools, drawing editable Illustrator artwork. One license covers Figma and Illustrator.</p>
+  <div class="buttons"><a class="btn primary" href="{AI_DOWNLOAD}">{AI_ICON}Download for Illustrator</a><a class="btn ghost" href="{MONTHLY}">Start free trial</a></div>
+  <p class="note">Works in {req}. 3 days free, then $7/month.</p>
+</section>
+<section class="block wrap">
+  <div class="head"><h2>What’s inside</h2></div>
+  <div class="cards">{cards}</div>
+</section>
+<section class="block wrap">
+  <div class="head"><h2>How it works</h2></div>
+  <div class="cards">
+    <div class="card"><h3>Download and install</h3><p>Download Brandfig for Illustrator, close Illustrator and run the installer.</p></div>
+    <div class="card"><h3>Open the panel</h3><p>In Illustrator, choose Window, Extensions, Brandfig.</p></div>
+    <div class="card"><h3>Start your trial</h3><p>Start the 3-day trial, or enter the license key you already use in Figma.</p></div>
+  </div>
+</section>
+<section class="block wrap">
+  <div class="head"><h2>Questions, answered.</h2></div>
+  {faq_html(AI_FAQ)}
+</section>
+''' + FOOTER + SCRIPT + TAIL
+
 def home_ld():
     faq = faq_ld(FAQ)
     site = {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Brandfig', 'url': SITE + '/', 'publisher': {'@id': SITE + '/#org'}}
@@ -448,7 +512,7 @@ GUIDES = [{
   <li><b>Base grid.</b> Comes first. You sketch the logo on it, so sizes and angles stay consistent.</li>
   <li><b>Construction grid.</b> Comes after. It shows the lines, circles and alignments in the finished logo.</li>
 </ul>
-<p>You can use one without the other. A logo drawn freely can still have a clear construction.</p>
+<p>You can use one without the other. A logo drawn freely can still have a clear construction. To choose a base grid, see <a href=\"/guides/which-logo-grid-to-use/\">which logo grid to use</a>.</p>
 
 <h2>Pick a base grid</h2>
 <table>
@@ -557,7 +621,7 @@ GUIDES = [{
     <tr><td>AI</td><td>The client’s next designer</td></tr>
   </tbody>
 </table>
-<p>PNG widths of 512, 1024 and 2048 px cover most jobs. For a favicon, add the mark at 16, 32 and 48 px, and simplify it if it fills in. Social networks often crop profile pictures to a circle, so centre the mark and leave room around it.</p>
+<p>PNG widths of 512, 1024 and 2048 px cover most jobs, and <a href=\"/guides/logo-file-formats/\">logo file formats explained</a> shows how to size files for print. For a favicon, add the mark at 16, 32 and 48 px, and simplify it if it fills in. Social networks often crop profile pictures to a circle, so centre the mark and leave room around it.</p>
 <p>If the client prints often, agree CMYK values and spot colours with the printer, and keep those print files in a folder of their own. Figma doesn’t export AI or EPS, so see <a href="/guides/export-logo-files-from-figma/">how to export logo files from Figma</a>.</p>
 
 <h2>Folders and file names</h2>
@@ -1007,6 +1071,224 @@ GUIDES = [{
     ('How do I export a brand book from Figma as a PDF?', 'Select all the page frames in order and export them as PDF. Check the file before sending it.'),
     ('Is a brand book the same as brand guidelines?', 'Usually, yes. Some studios use brand book for a longer version that includes the story and values.'),
   ],
+}, {
+  'tool': 'logo',
+  'cat': 'Logo design',
+  'slug': 'logo-lockup-in-figma',
+  'short': 'Logo lockups in Figma',
+  'title': 'What is a logo lockup? Types and how to make one in Figma · Brandfig',
+  'desc': 'Logo lockup types (horizontal, stacked, condensed, partner), how to size the mark against the type, set the gap, and build lockups in Figma.',
+  'h1': 'What is a logo lockup, and how to make one in Figma',
+  'lead': 'A lockup is a fixed arrangement of the mark and the type. Size the mark against the type, set the gap with a unit from the logo, and make a version for each kind of space.',
+  'published': '2026-12-01', 'modified': '2026-12-01',
+  'body': '''
+<p>The client puts the mark next to the name in a slide, picks a size by eye and leaves a gap that changes every time. A lockup decides that once, so the logo looks the same wherever it goes.</p>
+
+<h2>What a lockup is</h2>
+<p>A lockup is the mark and the type (and sometimes a tagline) arranged into one unit, with fixed sizes and spacing. You don’t move the parts separately. You place the whole lockup.</p>
+
+<h2>The lockups most brands need</h2>
+<table>
+  <thead><tr><th>Lockup</th><th>Arrangement</th><th>Good for</th></tr></thead>
+  <tbody>
+    <tr><td>Horizontal</td><td>Mark beside the type</td><td>Website headers, letterheads, wide spaces</td></tr>
+    <tr><td>Stacked</td><td>Mark above the type</td><td>Square and tall spaces, packaging, signs</td></tr>
+    <tr><td>Condensed</td><td>Mark and a short or tighter type</td><td>Small heights, app headers</td></tr>
+    <tr><td>Partner</td><td>Two logos side by side</td><td>Sponsors, collaborations, parent brands</td></tr>
+  </tbody>
+</table>
+<p>Start with horizontal and stacked. Add the others when the brand will really use them.</p>
+
+<h2>Size the mark against the type</h2>
+<ul>
+  <li><b>Start from the cap height.</b> In a horizontal lockup, make the mark about one and a half to two times the height of the capitals, then judge it by eye.</li>
+  <li><b>Match the weight.</b> A heavy mark next to light type looks too big at any size. Compare how dark they look, not only how tall they are.</li>
+  <li><b>Centre optically.</b> Round or pointed marks look low when they’re centred by their box. Nudge them until they look centred on the type.</li>
+  <li><b>Check it small.</b> At the smallest size it will be used, both parts should still read.</li>
+</ul>
+
+<h2>Set the gap with a unit</h2>
+<p>Use a part of the logo as the unit, as with <a href="/guides/logo-clear-space-and-minimum-size/">clear space</a>: the width of a stroke, the cap height or half the mark’s width. Then write the gap as that unit, such as “gap = 1 stroke width”. It stays correct at every size.</p>
+<ul>
+  <li><b>Too tight</b> and the mark and type read as one shape.</li>
+  <li><b>Too wide</b> and they read as two separate logos.</li>
+  <li><b>Stacked lockups</b> usually need a little more space between the mark and the type than horizontal ones.</li>
+</ul>
+
+<h2>Build lockups in Figma</h2>
+<ol>
+  <li>Outline the type on a copy, so it can’t change font or spacing.</li>
+  <li>Place the mark and the type, and size the mark against the cap height.</li>
+  <li>Draw a rectangle the size of your unit, and use it to set the gap.</li>
+  <li>Align the parts: centres for stacked lockups, and for horizontal ones the mark’s optical centre against the type.</li>
+  <li>Select both and press Ctrl + Alt + G (Cmd + Option + G on a Mac) to frame them, then name the frame, such as Lockup / Horizontal.</li>
+  <li>Make it a component, so every use of the lockup updates together.</li>
+</ol>
+
+<h2>Draw lockup guides with Brandfig</h2>
+<p>Select your mark, and the type too if you have it, then open Lockup in the <a href="/logo/">Logo tool in Brandfig</a>. Choose Horizontal, Vertical, Condensed or Partner. Set rows and columns that split the mark, the gap in columns, the type length and the type height, and Brandfig draws the guides.</p>
+<p>Unit marks show the gap with copies of the mark, and labels give the gap in pixels. Snap type to guides moves the type into place. The guides update live as you change the settings.</p>
+{loop}
+
+<h2>Show them in the guidelines</h2>
+<p>Give each lockup its own page with its clear space, and say where to use it. Then add every lockup to the <a href="/guides/client-logo-package/">logo package</a>, in every colour version.</p>
+''',
+  'faq': [
+    ('What is a logo lockup?', 'A fixed arrangement of the mark and the type, and sometimes a tagline, with set sizes and spacing. It’s placed as one unit.'),
+    ('What is the difference between a horizontal and a stacked lockup?', 'A horizontal lockup puts the mark beside the type, for wide spaces. A stacked lockup puts the mark above the type, for square and tall spaces.'),
+    ('How big should the mark be next to the type?', 'A good start is one and a half to two times the cap height, then adjust by eye so the mark and type look equally heavy.'),
+    ('How do I set the space between the mark and the type?', 'Use a unit from the logo, such as a stroke width or the cap height, and write the gap as that unit so it scales with the logo.'),
+    ('How many lockups does a brand need?', 'Usually two: horizontal and stacked. Add condensed and partner lockups only if the brand will use them.'),
+  ],
+}, {
+  'tool': 'export',
+  'cat': 'Logo files',
+  'slug': 'logo-file-formats',
+  'short': 'Logo file formats',
+  'title': 'Logo file formats explained: vector, raster, PPI and DPI · Brandfig',
+  'desc': 'Vector or raster, AI, EPS, PDF, SVG, PNG and JPG, PPI and DPI explained for logo designers, with print sizes worked out for Figma.',
+  'h1': 'Logo file formats explained: vector, raster, PPI and DPI',
+  'lead': 'Vector files (AI, EPS, PDF, SVG) scale to any size. Raster files (PNG, JPG) are made of pixels and have a fixed size. For print, send vector, or a raster at 300 pixels per inch of the printed size.',
+  'published': '2026-12-01', 'modified': '2026-12-01',
+  'body': '''
+<p>The printer asks for “a 300 DPI file”, and the only option Figma shows is a width in pixels. Once you know what each format and number means, you can answer every file request in a minute.</p>
+
+<h2>Vector or raster</h2>
+<table>
+  <thead><tr><th></th><th>Vector</th><th>Raster</th></tr></thead>
+  <tbody>
+    <tr><td>Made of</td><td>Paths, points and curves</td><td>A grid of pixels</td></tr>
+    <tr><td>Scaling</td><td>Any size, always sharp</td><td>Blurs when made bigger</td></tr>
+    <tr><td>Formats</td><td>AI, EPS, PDF, SVG</td><td>PNG, JPG</td></tr>
+    <tr><td>Use for</td><td>The master logo, print, the web (SVG)</td><td>Slides, documents, social media, email</td></tr>
+  </tbody>
+</table>
+<p>Design the logo as a vector. Every raster file is exported from it, at the size it’s needed.</p>
+
+<h2>Each format, in one line</h2>
+<ul>
+  <li><b>AI.</b> Illustrator’s own file, for the next designer.</li>
+  <li><b>EPS.</b> An older vector format that print and sign shops still ask for.</li>
+  <li><b>PDF.</b> A vector file anyone can open. Usually the best file for a printer.</li>
+  <li><b>SVG.</b> Vector for websites and apps. Small and sharp on every screen.</li>
+  <li><b>PNG.</b> Pixels with a transparent background, for documents and social media.</li>
+  <li><b>JPG.</b> Pixels on a solid background, for places that don’t accept transparency.</li>
+</ul>
+<p>For which file goes with which job, see <a href="/guides/export-logo-files-from-figma/">how to export logo files from Figma</a>.</p>
+
+<h2>PPI and DPI</h2>
+<ul>
+  <li><b>PPI, pixels per inch,</b> belongs to the file. It says how many pixels fill one printed inch.</li>
+  <li><b>DPI, dots per inch,</b> belongs to the printer. It’s how many ink dots the machine lays down.</li>
+  <li><b>Vector files have neither.</b> They print sharp at any size, so you don’t set a resolution for AI, EPS, PDF or SVG.</li>
+</ul>
+<p>When a printer asks for 300 DPI, they mean a raster file with 300 pixels for every inch it will be printed.</p>
+
+<h2>Work out print sizes in Figma</h2>
+<p>Figma has no PPI setting. It exports pixels, so work out the width you need:</p>
+<p><b>Width in pixels = printed width in inches × 300</b>. For millimetres, divide by 25.4 first.</p>
+<table>
+  <thead><tr><th>Printed at</th><th>Export width</th></tr></thead>
+  <tbody>
+    <tr><td>2 in, a business card logo</td><td>600 px</td></tr>
+    <tr><td>50 mm, about 2 in</td><td>591 px</td></tr>
+    <tr><td>8 in, a poster logo</td><td>2400 px</td></tr>
+    <tr><td>210 mm, the width of A4</td><td>2480 px</td></tr>
+  </tbody>
+</table>
+<p>In the Export panel, type the width with a w, such as <b>2400w</b>. If you can, send a PDF instead and the size won’t matter.</p>
+
+<h2>Screens</h2>
+<ul>
+  <li><b>Use SVG</b> wherever it’s accepted.</li>
+  <li><b>For PNG,</b> export at least twice the width it will show, so it stays sharp on phones and laptops. A logo shown 200 px wide needs a 400 px file.</li>
+  <li><b>Keep web files light.</b> A logo PNG rarely needs to be larger than 100 to 200 KB.</li>
+</ul>
+
+<h2>Colour: RGB, CMYK and spot</h2>
+<ul>
+  <li><b>RGB</b> is for screens. Figma works in RGB.</li>
+  <li><b>CMYK</b> is for most print. Converted colours can shift, so agree the values with the printer and ask for a proof.</li>
+  <li><b>Spot colours,</b> such as Pantone, are mixed inks for an exact colour. Use them when the brand prints a lot.</li>
+</ul>
+
+<h2>Export every format with Brandfig</h2>
+<p>The <a href="/export/">Export tool in Brandfig</a> saves AI, EPS, PDF, SVG, PNG and JPG from Figma, in every colour version and the PNG widths you pick, sorted into one zip. Turn on CMYK colours in EPS for print, worked out from your hex colours.</p>
+{loop}
+''',
+  'faq': [
+    ('What is the best file format for a logo?', 'A vector format. Keep the master as a vector, send PDF or EPS for print and SVG for the web, and export PNG or JPG only where pixels are needed.'),
+    ('What is the difference between PPI and DPI?', 'PPI is pixels per inch in a file. DPI is ink dots per inch from a printer. When a printer asks for 300 DPI, they mean a file with 300 pixels per printed inch.'),
+    ('How do I export a 300 DPI logo from Figma?', 'Figma has no DPI setting. Multiply the printed width in inches by 300 and export at that width, such as 2400w for 8 inches, or send a PDF instead.'),
+    ('Do vector files have a resolution?', 'No. AI, EPS, PDF and SVG are made of paths, so they print sharp at any size.'),
+    ('Is SVG or PNG better for a website?', 'SVG, because it stays sharp on every screen and is small. Use PNG where SVG isn’t accepted, at twice the width it shows.'),
+  ],
+}, {
+  'tool': 'logo',
+  'cat': 'Logo design',
+  'slug': 'which-logo-grid-to-use',
+  'short': 'Which logo grid to use',
+  'title': 'Which logo grid to use: square, isometric, golden ratio and more · Brandfig',
+  'desc': 'How to choose a base grid for a logo by its shape: square, triangle, isometric, hexagon, circular, radial or golden ratio, and when to use none.',
+  'h1': 'Which logo grid to use',
+  'lead': 'Choose the grid from the shapes in your idea, not from the industry. Straight and boxy uses a square grid, 60° angles use a triangle grid, depth uses isometric, curves around a centre use a circular or radial grid.',
+  'published': '2026-12-01', 'modified': '2026-12-01',
+  'body': '''
+<p>You open a golden ratio grid because it’s what logo grids look like, and spend an hour bending a simple square idea to fit it. The grid should come from the idea, not the other way round.</p>
+
+<h2>Base grid first, construction after</h2>
+<p>A base grid is what you sketch on, so sizes and angles stay consistent. A construction grid comes after, to show how the finished logo is built. This guide is about the first one. For the second, see <a href="/guides/logo-construction-grid-in-figma/">how to make a logo construction grid</a>.</p>
+
+<h2>Choose by shape</h2>
+<table>
+  <thead><tr><th>If the idea has</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td>Straight lines, right angles, letters</td><td>Square</td></tr>
+    <tr><td>60° angles, facets, arrows</td><td>Triangle</td></tr>
+    <tr><td>Depth, cubes, stacked forms</td><td>Isometric</td></tr>
+    <tr><td>Cells, badges, six sides</td><td>Hexagon</td></tr>
+    <tr><td>Rings, arcs, round letters</td><td>Circular</td></tr>
+    <tr><td>Parts that turn around a centre, such as petals or blades</td><td>Radial</td></tr>
+    <tr><td>Proportions you want to test</td><td>Golden ratio</td></tr>
+  </tbody>
+</table>
+<p>The brand’s personality still matters, but it comes through the shapes. A calm, steady brand might lead you to squares. The grid follows from that choice.</p>
+
+<h2>The grids in more detail</h2>
+<ul>
+  <li><b>Square.</b> Even horizontal and vertical lines. Good for letters and pixel-like marks. Use a fine grid for detail, a coarse one for bold shapes.</li>
+  <li><b>Triangle.</b> Lines at 0°, 60° and 120°. Every angle repeats, so marks look sharp and related.</li>
+  <li><b>Isometric.</b> Lines at 30° that draw three faces of a cube with no perspective.</li>
+  <li><b>Hexagon.</b> Cells that tile without gaps. Useful for modular marks and patterns.</li>
+  <li><b>Circular.</b> Rings from one centre. Keeps curves concentric and stroke widths even.</li>
+  <li><b>Radial.</b> Lines from a centre at equal angles. Makes repeats such as 5, 6 or 8 blades exact.</li>
+  <li><b>Golden ratio.</b> Circles and rectangles sized by about 1.618. Good for checking proportion. Use it when it helps, not as a rule.</li>
+</ul>
+
+<h2>When to use no grid</h2>
+<p>Script lettering, illustrated marks and anything meant to feel drawn usually look stiff on a grid. Sketch freely, then use a grid afterwards only to tidy repeats and alignments.</p>
+
+<h2>Set up a base grid in Figma</h2>
+<ol>
+  <li>Make a square frame, such as 800 × 800.</li>
+  <li>For a square grid, add a layout grid and set its size, such as 40 px. Turn on snapping to it.</li>
+  <li>For other grids, draw the lines or shapes once (one 60° line, one ring), then duplicate them at an even step with Ctrl + D (Cmd + D on a Mac).</li>
+  <li>Set the lines to a thin stroke and low opacity, group them and lock the group.</li>
+  <li>Draw the logo on a layer above. Delete or hide the grid when the shape is final.</li>
+</ol>
+
+<h2>Lay a grid with Brandfig</h2>
+<p>Open Grid in the <a href="/logo/">Logo tool in Brandfig</a> and choose Square, Triangle, Isometric, Hexagon, Circular, Radial or Golden. Set the size, stroke weight, opacity and colour, then lay it on a new frame or a selected one. The grid updates live as you change it.</p>
+{loop}
+<p>Draw your logo on it, remove the grid when you’re done, and use Construction to draw the finished logo’s lines and circles.</p>
+''',
+  'faq': [
+    ('Which grid is best for logo design?', 'The one that matches the shapes in your idea: square for straight lines, triangle for 60° angles, isometric for depth, circular or radial for curves around a centre.'),
+    ('Should every logo use a golden ratio grid?', 'No. It’s useful for checking proportion, but forcing a logo onto it rarely improves it.'),
+    ('What is the difference between a base grid and a construction grid?', 'A base grid comes first, to sketch on. A construction grid comes after, to show how the finished logo is built.'),
+    ('Can I design a logo without a grid?', 'Yes. Expressive and hand-lettered marks often look better without one. A grid can still help tidy the details afterwards.'),
+    ('How do I make a logo grid in Figma?', 'Use a layout grid for a square grid, or duplicate lines and rings at an even step for other grids. The <a href="/logo/">Logo tool</a> lays seven grids in a click.'),
+  ],
 }]
 CATS = ['Logo design', 'Logo presentations', 'Brand guidelines', 'Bento grids', 'Logo files']   # shown once it has a guide
 def cat_id(c): return c.lower().replace(' ', '-')
@@ -1087,6 +1369,9 @@ if __name__ == '__main__':
   <p class="lead">It may have moved. Start from the <a href="/">home page</a>, a <a href="/logo/">tool</a> or the <a href="/guides/">guides</a>.</p>
 </section>
 ''' + FOOTER + SCRIPT + TAIL)
+    if AI_LIVE:
+        os.makedirs('illustrator', exist_ok=True)
+        open('illustrator/index.html', 'w', encoding='utf-8').write(illustrator())
     os.makedirs('guides', exist_ok=True)
     open('guides/index.html', 'w', encoding='utf-8').write(guides_index())
     for g in GUIDES:
@@ -1094,7 +1379,7 @@ if __name__ == '__main__':
         open(f"guides/{g['slug']}/index.html", 'w', encoding='utf-8').write(guide(g))
     import datetime
     today = datetime.date.today().isoformat()
-    urls = ['/'] + [f'/{t[0]}/' for t in TOOLS] + ['/guides/'] + [f"/guides/{g['slug']}/" for g in GUIDES] + ['/terms.html', '/privacy.html', '/refund.html']
+    urls = ['/'] + [f'/{t[0]}/' for t in TOOLS] + (['/illustrator/'] if AI_LIVE else []) + ['/guides/'] + [f"/guides/{g['slug']}/" for g in GUIDES] + ['/terms.html', '/privacy.html', '/refund.html']
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     import hashlib, subprocess
     seen = json.load(open('notes/lastmod.json', encoding='utf-8')) if os.path.exists('notes/lastmod.json') else {}

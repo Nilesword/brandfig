@@ -253,9 +253,101 @@ def brandbook():
     o += tag(x+m+99, fy+7, 'Footer', 'bottom') + tag(x+w-m-43, fy+30, 'Page number', 'bottom')
     return o
 
+def lockup():
+    # a horizontal lockup, measured: the mark against the cap height, the gap as one unit
+    from PIL import ImageFont
+    VIO, o = '#c4a6ff', ''
+    size = 190
+    f = ImageFont.truetype('fonts/geist-600.woff2', size)
+    ct, cb = f.getbbox('H')[1], f.getbbox('H')[3]
+    cap = cb-ct
+    tw = f.getlength('Halo')
+    mh = round(cap*1.6)
+    u = round(cap*.45)
+    total = mh+u+tw
+    mx, cy = 600-total/2, 560
+    tx = mx+mh+u
+    base = cy+cap/2                                     # type baseline; caps centred on the mark
+    o += rect(mx, cy-mh/2, mh, mh, WHITE, mh*.3) + f'<circle cx="{mx+mh/2}" cy="{cy}" r="{mh*.22}" fill="{GROUND}"/>'
+    o += text(tx, base, 'Halo', size, WHITE, 600)
+    dim = lambda d: f'<path d="{d}" stroke="{VIO}" stroke-width="3"/>'
+    # mark height, on the left
+    lx = mx-50
+    o += dim(f'M{lx} {cy-mh/2}V{cy+mh/2}M{lx-14} {cy-mh/2}H{lx+14}M{lx-14} {cy+mh/2}H{lx+14}')
+    # cap height, on the right
+    rx = tx+tw+50
+    o += dim(f'M{rx} {cy-cap/2}V{cy+cap/2}M{rx-14} {cy-cap/2}H{rx+14}M{rx-14} {cy+cap/2}H{rx+14}')
+    o += f'<path d="M{tx} {cy-cap/2}H{rx-18}M{tx} {cy+cap/2}H{rx-18}" stroke="{VIO}" stroke-width="2" stroke-dasharray="8 7" opacity=".7"/>'
+    # the gap: one unit square between mark and type
+    gy = cy+mh/2+44
+    o += rect(mx+mh, gy, u, u, VIO, 4) + f'<path d="M{mx+mh} {cy-mh/2}V{gy}M{tx} {cy-mh/2}V{gy}" stroke="{VIO}" stroke-width="2" stroke-dasharray="8 7" opacity=".7"/>'
+    l1 = label(lx, cy-mh/2-60, '1.6 × cap', 30, VIO, INK)[0]
+    l2 = label(rx, cy-cap/2-60, 'Cap height', 30, VIO, INK)[0]
+    l3 = label(mx+mh+u/2, gy+u+56, 'Gap = 1 unit', 30, VIO, INK)[0]
+    o += dim(f'M{lx} {cy-mh/2-32}V{cy-mh/2}') + dim(f'M{rx} {cy-cap/2-32}V{cy-cap/2}') + dim(f'M{mx+mh+u/2} {gy+u}V{gy+u+28}')
+    return o + l1 + l2 + l3
+
+def formats():
+    # one printed inch: 72 pixels look stepped, 300 stay smooth, a vector has no pixels at all
+    TEAL, o = '#5ee6cf', ''
+    sz, y0 = 300, 420
+    def disc(x, n, fill):
+        c = sz/n
+        on = [(a, b) for a in range(n) for b in range(n) if ((a+.5)/n-.5)**2+((b+.5)/n-.5)**2 <= .2]
+        return rect(x, y0, sz, sz, '#2a2a30', 18) + ''.join(rect(x+a*c, y0+b*c, c+.3, c+.3, fill) for a, b in on)
+    xs = (90, 450, 810)
+    o += disc(xs[0], 9, TEAL) + disc(xs[1], 36, TEAL)
+    o += rect(xs[2], y0, sz, sz, '#2a2a30', 18) + f'<circle cx="{xs[2]+sz/2}" cy="{y0+sz/2}" r="{sz*.447}" fill="{TEAL}"/>'
+    for X in (xs[2]+sz/2, xs[2]+sz/2+sz*.447, xs[2]+sz/2-sz*.447):
+        pass
+    r0 = sz*.447
+    for ax, ay in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+        o += rect(xs[2]+sz/2+ax*r0-10, y0+sz/2+ay*r0-10, 20, 20, WHITE, 0, f'stroke="{INK}" stroke-width="4"')
+    for x, t in zip(xs, ('72 PPI', '300 PPI', 'Vector')):
+        o += label(x+sz/2, y0+sz+80, t, 36, TEAL if t == '300 PPI' else '#3a3a44', INK if t == '300 PPI' else WHITE, 28, 64)[0]
+    o += f'<path d="M90 {y0-70}H390M90 {y0-86}V{y0-54}M390 {y0-86}V{y0-54}" stroke="{TEAL}" stroke-width="3"/>' + label(240, y0-70, '1 inch', 30, GROUND, TEAL, 16, 44)[0]
+    return o
+
+def grids():
+    # choose the grid by the shape: a square on a square grid, a triangle on a triangle grid, a ring on a circular grid
+    CY, TILE, LINE, o = '#62d8f5', '#26262b', '#3e3e47', ''
+    t, g = 350, 30
+    x0, y0 = 600-1.5*t-g, 600-(t+100)/2
+    u = t/10                                            # one grid step
+    for i, n in enumerate(('Square', 'Triangle', 'Circular')):
+        x, y = x0+i*(t+g), y0
+        cx, cy = x+t/2, y+t/2
+        o += f'<clipPath id="t{i}">{rect(x, y, t, t, WHITE, 28)}</clipPath>' + rect(x, y, t, t, TILE, 28)
+        start = len(o)
+        o += f'<g clip-path="url(#t{i})" stroke="{LINE}" stroke-width="2" fill="none">'
+        if n == 'Square':
+            o += ''.join(f'<path d="M{x+k*u} {y}V{y+t}M{x} {y+k*u}H{x+t}"/>' for k in range(1, 10))
+        if n == 'Triangle':
+            h = u*math.sqrt(3)/2
+            for k in range(-12, 13):
+                o += f'<path d="M{x} {cy+k*h}H{x+t}"/>'
+                o += f'<path d="M{cx+k*u-t} {cy+t*math.sqrt(3)}L{cx+k*u+t} {cy-t*math.sqrt(3)}"/><path d="M{cx+k*u-t} {cy-t*math.sqrt(3)}L{cx+k*u+t} {cy+t*math.sqrt(3)}"/>'
+        if n == 'Circular':
+            o += ''.join(f'<circle cx="{cx}" cy="{cy}" r="{k*u}"/>' for k in range(1, 8))
+            o += f'<path d="M{cx} {y}V{y+t}M{x} {cy}H{x+t}"/>'
+        o += '</g>'
+        lines = o[start:]
+        if n == 'Square':                               # 6 x 6 steps, a notch of 2 x 2: a shape the grid explains
+            a0, b0 = cx-3*u, cy-3*u
+            o += f'<path d="M{a0} {b0}H{a0+6*u}V{b0+4*u}H{a0+4*u}V{b0+6*u}H{a0}z" fill="{CY}"/>'
+        if n == 'Triangle':
+            h = u*math.sqrt(3)/2
+            o += f'<path d="M{cx} {cy-4*h}L{cx+4*u} {cy+4*h}H{cx-4*u}z" fill="{CY}"/>'
+        if n == 'Circular':
+            o += f'<path d="M{cx} {cy-4*u}a{4*u} {4*u} 0 1 1 0 {8*u}a{4*u} {4*u} 0 1 1 0 {-8*u}zM{cx} {cy-2*u}a{2*u} {2*u} 0 1 0 0 {4*u}a{2*u} {2*u} 0 1 0 0 {-4*u}z" fill="{CY}" fill-rule="evenodd"/>'
+        o += lines.replace(f'stroke="{LINE}"', f'stroke="{INK}" stroke-opacity=".22"')
+        o += label(cx, y+t+70, n, 34, '#2f2f36', WHITE)[0]
+    return o
+
 COVERS = {'export-logo-files-from-figma': export, 'logo-construction-grid-in-figma': construction, 'client-logo-package': package,
           'logo-clear-space-and-minimum-size': clear, 'what-to-include-in-brand-guidelines': guidelines,
-          'how-to-present-logo-concepts': presentation, 'brand-bento-grid-in-figma': bento, 'brand-book-in-figma': brandbook}
+          'how-to-present-logo-concepts': presentation, 'brand-bento-grid-in-figma': bento, 'brand-book-in-figma': brandbook,
+          'logo-lockup-in-figma': lockup, 'logo-file-formats': formats, 'which-logo-grid-to-use': grids}
 
 if __name__ == '__main__':
     tmp = tempfile.mkdtemp().replace('\\', '/')

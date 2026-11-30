@@ -60,6 +60,7 @@ img, video { display: block; max-width: 100%; }
 .figlogo { width: 14px; height: 21px; flex: none; }
 .btn.soon { background: var(--card); color: var(--quiet); padding: 15px 28px 15px 20px; cursor: default; }
 .btn.soon .ai { width: 26px; height: 26px; border-radius: 6px; background: #330000; color: #ff9a00; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+.ai-btn .ai, .btn.primary .ai { width: 26px; height: 26px; border-radius: 6px; background: #330000; color: #ff9a00; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
 .btn.soon small { font-size: 14px; font-weight: 400; color: var(--quiet); }
 .buttons { display: flex; flex-wrap: wrap; gap: 16px; }
 

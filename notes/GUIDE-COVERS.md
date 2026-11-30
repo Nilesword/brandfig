@@ -21,6 +21,7 @@ Every guide on /guides/ gets a cover before it is shown to the owner. All covers
 - **Vary the composition.** Two covers next to each other shouldn't share a layout. Recolouring doesn't count.
 - Pink `#ff2d78` is only for construction lines. Blue `#133fff` marks a selection, a measure or a tool.
 - UI icons use Lucide's exact paths.
+- Labels use `label()` in covers.py: pill sized to the measured text, text centred both ways, straight leader lines to a dot.
 - Other sites' covers (Akrivi's Learn page) are a direction for the thinking, never something to copy.
 
 ## Covers so far
@@ -34,12 +35,16 @@ Every guide on /guides/ gets a cover before it is shown to the owner. All covers
 | Logo presentations | A flow: the brief, three concepts shown the same way, one chosen | Three simple shapes, sky blue | Live 1 Dec 2026 |
 | Bento grid | One frame split into labelled tiles | Two-circle mark, yellow | Live 1 Dec 2026 |
 | Brand book in Figma | One page set up: margins, columns, footer, page number | No brand, coral | Live 1 Dec 2026 |
+| Logo lockups | A horizontal lockup, measured: mark height, cap height, the gap as one unit | Halo, violet | Live 1 Dec 2026 |
+| Logo file formats | One printed inch at 72 PPI, at 300 PPI, and as a vector | No brand, teal | Live 1 Dec 2026 |
+| Which logo grid | Choose by shape: a square, a triangle and a ring, each on its own grid | No brand, cyan | Live 1 Dec 2026 |
 
 ## Rejected, don't repeat
 - Crops of the Community images (25 Nov 2026): "copy pasting our design".
 - The same brand on every cover.
 - **No containers at all** for the logo package: no box, folder, case, bag or zip. Tried:
   a folder with tiles, an open box (twice), then a swatch fan, a nine-tile poster and a file list, a case laid out like a bento grid, a zip ("what's up with the chain").
+- A wall of seven grid tiles for the grid guide ("looks bad": too busy, uneven).
 - The stack of coloured section tabs for brand guidelines.
 - Brandfig’s icon on a cover. The Sola sun brand in the yellow box.
 

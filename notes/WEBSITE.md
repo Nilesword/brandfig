@@ -216,3 +216,7 @@ is untouched until the owner says to ship; nothing committed.
 - 2026-12-01: three more guides: how to present logo concepts (opens Logo presentations), brand bento grid in Figma (opens Bento grids),
   brand book in Figma (for the "figma brand book" search seen in Search Console). Logo page now targets "logo construction plugin"
   (title, kicker, FAQ); for that search Google shows Figma Community and YouTube, so a YouTube tutorial is the other half.
+- 2026-12-01 (second batch): logo lockups in Figma, logo file formats (vector, raster, PPI, DPI, with print widths for Figma),
+  which logo grid to use. Subjects from Akrivi's Learn list; our angle: Figma steps, sizing by shape, Figma has no PPI setting.
+- 2026-12-01: Illustrator launch prepared behind `AI_LIVE` in build.py (off). Everything it changes and what's left:
+  `notes/ILLUSTRATOR-LAUNCH.md`.
