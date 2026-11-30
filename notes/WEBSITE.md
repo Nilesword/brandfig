@@ -213,3 +213,6 @@ is untouched until the owner says to ship; nothing committed.
 - Sitemap dates are honest: `notes/lastmod.json` keeps a hash per page; the date moves only when the page's content changes.
 - Legal pages got a description and canonical link. Their nav still has old anchors (#features, #how), not fixed.
 - Not fixable on GitHub Pages: cache lifetime (10 min) and compression settings. Cloudflare in front would fix both.
+- 2026-12-01: three more guides: how to present logo concepts (opens Logo presentations), brand bento grid in Figma (opens Bento grids),
+  brand book in Figma (for the "figma brand book" search seen in Search Console). Logo page now targets "logo construction plugin"
+  (title, kicker, FAQ); for that search Google shows Figma Community and YouTube, so a YouTube tutorial is the other half.

@@ -31,6 +31,9 @@ Every guide on /guides/ gets a cover before it is shown to the owner. All covers
 | Brand guidelines | The checklist itself: some done, one being ticked, one to go | No brand, lilac | Live 25 Nov 2026 |
 | Export logo files | One mark six times, each drawn as its format | Clover mark, orange and cream | Live 25 Nov 2026 |
 | Client logo package | A node graph: one logo, its versions, its files, one path lit (the owner's idea) | Kora, mint | Live 25 Nov 2026 |
+| Logo presentations | A flow: the brief, three concepts shown the same way, one chosen | Three simple shapes, sky blue | Live 1 Dec 2026 |
+| Bento grid | One frame split into labelled tiles | Two-circle mark, yellow | Live 1 Dec 2026 |
+| Brand book in Figma | One page set up: margins, columns, footer, page number | No brand, coral | Live 1 Dec 2026 |
 
 ## Rejected, don't repeat
 - Crops of the Community images (25 Nov 2026): "copy pasting our design".

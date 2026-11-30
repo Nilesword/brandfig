@@ -58,8 +58,8 @@ SITE = 'https://getbrandfig.com'
 SEO = {
   '/': ('Brandfig: Logo construction and brand guidelines plugin for Figma',
         'Brandfig is a Figma plugin for brand designers. Draw logo construction grids, build concept decks and brand guidelines, and export every logo file in one go.'),
-  'logo': ('Logo construction grid generator for Figma · Brandfig',
-           'Draw logo construction lines, circles and anchors from your real vector paths in Figma. Plus base grids, clear space and lockup guides.'),
+  'logo': ('Logo construction plugin for Figma: grid generator · Brandfig',
+           'A logo construction plugin for Figma. Draw construction lines, circles and anchors from your real vector paths, plus base grids, clear space and lockups.'),
   'concepts': ('Logo concept presentation templates for Figma · Brandfig',
                'Turn your logo concepts into a client-ready presentation in Figma. Six templates, up to six concepts, every page editable.'),
   'guidelines': ('Brand guidelines generator for Figma · Brandfig',
@@ -73,11 +73,12 @@ SEO = {
 # ---------- tool pages: the line above the headline, steps, example pages and questions
 PAGES = {
   'logo': {
-    'kicker': 'Logo construction for Figma',
+    'kicker': 'Logo construction plugin for Figma',
     'steps': [('Select your logo', 'Any vector logo on the canvas. Brandfig works from the paths you drew.'),
               ('Draw construction', 'Choose Key lines, Balanced or Every line, then press Draw construction.'),
               ('Keep designing', 'The construction lands as editable layers, and can redraw itself when the logo changes.')],
-    'faq': [('How do I make a logo construction grid in Figma?', 'Select the vector logo, open the Logo tool in Brandfig and press Draw construction. It draws lines, circles, anchors and handles from the logo’s paths, and you choose which parts to show.'),
+    'faq': [('Is there a logo construction plugin for Figma?', 'Yes. Brandfig draws logo construction inside Figma: lines, circles, anchors and handles from your vector paths, plus base grids, clear space and lockups. It works on any vector logo.'),
+            ('How do I make a logo construction grid in Figma?', 'Select the vector logo, open the Logo tool in Brandfig and press Draw construction. It draws lines, circles, anchors and handles from the logo’s paths, and you choose which parts to show.'),
             ('What’s the difference between a base grid and a construction grid?', 'A base grid comes first: it’s what you sketch the logo on. Construction comes after: it shows the lines and circles behind the finished shape. The Logo tool makes both. Read the <a href="/guides/logo-construction-grid-in-figma/">logo construction guide</a>.'),
             ('How is clear space measured?', 'By the cap height of the type, the width of the mark or a pixel value you set. Minimum sizes for screen and print sit beside it. Read the <a href="/guides/logo-clear-space-and-minimum-size/">clear space guide</a>.'),
             ('Does it work on any logo?', 'It works on vector logos. A PNG or JPG has no paths to measure, so use the vector version.'),
@@ -484,8 +485,8 @@ GUIDES = [{
   <li><b>Trust your eye.</b> Optical corrections break the grid on purpose. Leave them in.</li>
 </ul>
 
-<h2>Draw it with Brandfig</h2>
-<p>Select a vector logo, open the <a href="/logo/">Logo tool in Brandfig</a> and press Draw construction. It draws the lines, circles, anchors and handles from the logo’s paths. Choose Key lines, Balanced or Every line, and turn parts on or off.</p>
+<h2>Draw it with a logo construction plugin</h2>
+<p>Brandfig is a logo construction plugin for Figma. Select a vector logo, open the <a href="/logo/">Logo tool</a> and press Draw construction. It draws the lines, circles, anchors and handles from the logo’s paths. Choose Key lines, Balanced or Every line, and turn parts on or off.</p>
 {loop}
 <p>Everything lands as editable layers, and can redraw itself when the logo changes. The same tool lays all seven base grids, so you can sketch on one and draw the construction over the final mark.</p>
 
@@ -776,7 +777,7 @@ GUIDES = [{
 <h2>Build them in Figma</h2>
 <p>The <a href="/guidelines/">Guidelines tool in Brandfig</a> has pages for the logo, colour, type, graphic elements, photography and applications, in twelve templates. Add your logos, colours and type, choose the pages, and build. There’s also a one-pager.</p>
 {loop}
-<p>Everything is editable in Figma. Purpose, values and voice come with placeholder text to rewrite, and photo and mockup pages have empty areas for your own work. Save the result as a PDF, or put it in the <a href="/guides/client-logo-package/">client’s logo package</a>.</p>
+<p>Everything is editable in Figma. Purpose, values and voice come with placeholder text to rewrite, and photo and mockup pages have empty areas for your own work. Save the result as a PDF, or put it in the <a href="/guides/client-logo-package/">client’s logo package</a>. For the file setup, see <a href="/guides/brand-book-in-figma/">how to make a brand book in Figma</a>.</p>
 ''',
   'faq': [
     ('What is the most important part of brand guidelines?', 'The logo, colour and type pages. They answer the questions people ask most often.'),
@@ -784,6 +785,227 @@ GUIDES = [{
     ('What’s the difference between a brand book and brand guidelines?', 'People use the terms for the same thing. When there’s a difference, a brand book covers the story and values, and guidelines cover how to use the design.'),
     ('Should brand guidelines be a PDF or a website?', 'A PDF is easy to send and keep. A website suits a large team that updates often. Many brands begin with a PDF.'),
     ('How often should brand guidelines be updated?', 'Whenever the logo, colours or type change, or when people keep asking the same question.'),
+  ],
+}, {
+  'tool': 'concepts',
+  'cat': 'Logo presentations',
+  'slug': 'how-to-present-logo-concepts',
+  'short': 'How to present logo concepts',
+  'title': 'How to present logo concepts to clients, in Figma · Brandfig',
+  'desc': 'What to put in a logo presentation, in what order, how many concepts to show, and how to build the deck in Figma.',
+  'h1': 'How to present logo concepts to clients',
+  'lead': 'Remind the client of the brief, show each concept the same way, put them side by side, and end with what happens next. Present it live, not by email.',
+  'published': '2026-12-01', 'modified': '2026-12-01',
+  'body': '''
+<p>You send three concepts as a PDF. The reply says “we like the second one, but can it be blue like the first?” A clear presentation keeps the conversation about the brief, not about favourite colours.</p>
+
+<h2>What a logo presentation is for</h2>
+<p>It helps the client decide which direction fits their goals. They aren’t judging a picture. They’re choosing what will represent their business, so every page should help them make that choice.</p>
+
+<h2>The order of the pages</h2>
+<table>
+  <thead><tr><th>Part</th><th>Pages</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Opening</td><td>Cover, the brief, three words, references</td><td>Reminds everyone what was agreed</td></tr>
+    <tr><td>Each concept</td><td>Logo, construction, colour, type, in use</td><td>Shows every idea the same way</td></tr>
+    <tr><td>Closing</td><td>Side by side, next steps, thank you</td><td>Makes the choice easy</td></tr>
+  </tbody>
+</table>
+<figure><img src="/img/decks/kestrel-brief.webp" width="960" height="540" alt="The brief page of a logo concept presentation for Kestrel" loading="lazy"><figcaption>The brief, in one or two sentences, before any logo appears</figcaption></figure>
+
+<h2>Start with the brief</h2>
+<ul>
+  <li><b>Say the goal in a sentence or two.</b> Who the brand is for, and what it needs to do.</li>
+  <li><b>Add three words.</b> Pick the qualities you agreed on, such as quick, bright and easy to spot. Every concept can be checked against them.</li>
+  <li><b>Show references.</b> The moodboard you agreed on, so nothing in the concepts comes as a surprise.</li>
+</ul>
+
+<h2>Show every concept the same way</h2>
+<ol>
+  <li><b>An opener.</b> The concept’s name and its idea in one line.</li>
+  <li><b>The logo, large,</b> on a plain background.</li>
+  <li><b>How it’s built.</b> A <a href="/guides/logo-construction-grid-in-figma/">construction page</a> shows the logo was drawn with care.</li>
+  <li><b>Colour and type.</b> Show the palette and the two fonts that go with this concept.</li>
+  <li><b>In use.</b> Two or three places the client cares about, such as a sign, an app icon or a social profile.</li>
+</ol>
+<p>Keep the pages and their order the same for every concept, so the client compares ideas, not layouts.</p>
+
+<h2>How many concepts to show</h2>
+<p>Three is common. One strong concept can be enough when the brief is clear. More than four makes the choice harder, and the extra ones are usually weaker. Show only work you’d be happy to deliver.</p>
+
+<h2>End with the choice</h2>
+<ul>
+  <li><b>Side by side.</b> All concepts on one page, at the same size.</li>
+  <li><b>Next steps.</b> What happens after they choose: refine it together, then the final files.</li>
+  <li><b>A clear ask.</b> Which direction should we take forward?</li>
+</ul>
+<figure><img src="/img/decks/riot-club-next-steps.webp" width="960" height="540" alt="Next steps page of a logo presentation: choose a direction, refine it together, final files" loading="lazy"><figcaption>Next steps: what happens after the client chooses</figcaption></figure>
+
+<h2>Present it live</h2>
+<p>Share your screen on a call instead of sending a file first. If the client opens it alone, they decide before you’ve explained anything. Ask for the person who makes the decision to be there. Send the PDF after the call.</p>
+
+<h2>Build the deck in Figma</h2>
+<ol>
+  <li>Make one frame per page at 1920 × 1080, or start a Figma Slides deck.</li>
+  <li>Set up text styles for a title, a heading and body text, and colour styles for each concept.</li>
+  <li>Design the pages for one concept, then duplicate them for the others and swap the logo, colours and fonts.</li>
+  <li>Present from Figma, or select the frames and export them as one PDF.</li>
+</ol>
+
+<h2>Build it with Brandfig</h2>
+<p>In the <a href="/concepts/">Concepts tool in Brandfig</a>, add up to six concepts, each with its logos, colours and two fonts. Pick one of six templates, or save your own frame as a template, and Brandfig lays out the deck as Figma frames or Figma Slides.</p>
+{loop}
+<p>Pages without content are skipped, and building again updates the deck when a concept changes. Once the client chooses, take that direction into the <a href="/guides/what-to-include-in-brand-guidelines/">brand guidelines</a>.</p>
+''',
+  'faq': [
+    ('How many logo concepts should I present?', 'Three is common. One strong concept can be enough with a clear brief, and more than four makes the choice harder.'),
+    ('Should I send the logo presentation before the meeting?', 'No. Present it live first, so you can explain each concept, then send the PDF afterwards.'),
+    ('What should a logo presentation include?', 'The brief, three words and references, then each concept’s logo, construction, colour, type and uses, and finally the concepts side by side and next steps.'),
+    ('Should I show mockups?', 'Yes, two or three that match the client’s business. They help the client picture the logo in real life.'),
+    ('Can I make a logo presentation in Figma?', 'Yes. Use 1920 × 1080 frames or Figma Slides, present from Figma, and export a PDF. The <a href="/concepts/">Concepts tool</a> builds the deck from your concepts.'),
+  ],
+}, {
+  'tool': 'bento',
+  'cat': 'Bento grids',
+  'slug': 'brand-bento-grid-in-figma',
+  'short': 'Brand bento grid in Figma',
+  'title': 'What is a brand bento grid? How to make one in Figma · Brandfig',
+  'desc': 'A brand bento grid shows a whole identity on one page. What to put in the tiles, which layout to use, and how to make one in Figma.',
+  'h1': 'What is a brand bento grid, and how to make one in Figma',
+  'lead': 'A bento grid is one frame split into tiles, each showing a part of the identity: logo, colours, type, construction and more. It shows the whole brand at a glance.',
+  'published': '2026-12-01', 'modified': '2026-12-01',
+  'body': '''
+<p>A client scrolls past your portfolio post in a second. A single page that shows the logo, the colours, the type and the details together tells them more than the logo alone, before they’ve opened anything.</p>
+
+<h2>What a bento grid is</h2>
+<p>The name comes from bento boxes, where each part of the meal sits in its own compartment. In design, it’s a grid of tiles of different sizes inside one frame, with the same gap and corners throughout.</p>
+
+<h2>Where brand designers use it</h2>
+<ul>
+  <li><b>Portfolio covers,</b> on your site, Behance or Dribbble.</li>
+  <li><b>Social posts</b> that show a finished project.</li>
+  <li><b>The summary page</b> of a <a href="/guides/how-to-present-logo-concepts/">logo presentation</a>, one per concept.</li>
+  <li><b>A brand summary</b> at the end of the <a href="/guides/what-to-include-in-brand-guidelines/">brand guidelines</a>.</li>
+</ul>
+
+<h2>What goes in the tiles</h2>
+<table>
+  <thead><tr><th>Tile</th><th>Shows</th></tr></thead>
+  <tbody>
+    <tr><td>Logo</td><td>The main logo, in the biggest tile</td></tr>
+    <tr><td>Colours</td><td>The palette, with the main colour largest</td></tr>
+    <tr><td>Type</td><td>The typefaces, as letters or a short line</td></tr>
+    <tr><td>Construction</td><td>The lines and circles behind the mark</td></tr>
+    <tr><td>Icon</td><td>The mark as an app icon or favicon</td></tr>
+    <tr><td>Pattern</td><td>A pattern or texture made from the identity</td></tr>
+    <tr><td>Image</td><td>A photo or a mockup in use</td></tr>
+  </tbody>
+</table>
+<p>Six to nine tiles is enough for most brands. Leave out tiles that have nothing real to show.</p>
+
+<h2>Pick a layout</h2>
+<ul>
+  <li><b>Even.</b> Tiles of similar size. Calm, and good for systems with many equal parts.</li>
+  <li><b>Feature.</b> One large tile for the logo, smaller tiles around it. The clearest for most brands.</li>
+  <li><b>Brick.</b> Rows offset like a brick wall. Livelier, good for social posts.</li>
+</ul>
+
+<h2>Make one in Figma</h2>
+<ol>
+  <li>Make a frame at the size you need, such as 1920 × 1080 for slides or 1080 × 1350 for a social post.</li>
+  <li>Add a layout grid with columns and rows, and set the gutter to the gap you want.</li>
+  <li>Draw rectangles that snap to the grid. Give them all the same corner radius.</li>
+  <li>Keep the gap between tiles equal to the space around the edge of the frame.</li>
+  <li>Place each part of the identity in a tile, and clip it so nothing crosses a tile’s edge.</li>
+  <li>Check it small, at the size of a feed post. If a tile doesn’t read, make it bigger or remove it.</li>
+</ol>
+<p>Auto layout also works: nest horizontal and vertical auto layout frames with the same gap, and let tiles fill their space.</p>
+
+<h2>Make it with Brandfig</h2>
+<p>Select a frame of any size and open the <a href="/bento/">Bento tool in Brandfig</a>. Choose Even, Feature or Brick, set 2 to 16 tiles, the gap and the corners, then press Finish bento. Shuffle rolls a new arrangement in the same style, and the tiles fill with your logo, colours, type and construction.</p>
+{loop}
+<p>Turn off filling to get empty tiles for your own images. The tiles are normal Figma layers, so you can swap, resize or restyle them.</p>
+''',
+  'faq': [
+    ('What is a bento grid in design?', 'A layout of tiles of different sizes in one frame, with an even gap and corners. Each tile shows one thing.'),
+    ('What should a brand bento grid include?', 'The logo in the biggest tile, then colours, type, construction, an icon, a pattern and an image in use, if the brand has them.'),
+    ('How many tiles should a bento grid have?', 'Six to nine works for most brands. More tiles make each one smaller and harder to read in a feed.'),
+    ('What size should a bento grid be?', 'Whatever the place needs: 1920 × 1080 for slides and covers, 1080 × 1350 for a social post. Design it at that size from the start.'),
+    ('Can I make a bento grid in Figma?', 'Yes, with a layout grid or nested auto layout. The <a href="/bento/">Bento tool</a> lays one out in any frame and fills it with your brand.'),
+  ],
+}, {
+  'tool': 'guidelines',
+  'cat': 'Brand guidelines',
+  'slug': 'brand-book-in-figma',
+  'short': 'Brand book in Figma',
+  'title': 'How to make a brand book in Figma, step by step · Brandfig',
+  'desc': 'Set up a brand book in Figma: page size, margins, styles, a page template, the sections in order, and a PDF to send.',
+  'h1': 'How to make a brand book in Figma',
+  'lead': 'Set the page size and margins once, make text and colour styles, design a few page templates, then fill the sections in order and export one PDF.',
+  'published': '2026-12-01', 'modified': '2026-12-01',
+  'body': '''
+<p>Brand books get rebuilt more than they should. A colour changes, and twenty pages need fixing one by one. Setting the file up properly takes an hour and saves that work every time.</p>
+
+<h2>Brand book or brand guidelines?</h2>
+<p>Most people mean the same thing: the document that shows how to use the brand. Some studios call the longer, story-led version a brand book. The steps are the same. For what to put in it, see <a href="/guides/what-to-include-in-brand-guidelines/">what to include in brand guidelines</a>.</p>
+
+<h2>1. Choose the page size</h2>
+<table>
+  <thead><tr><th>Format</th><th>Size</th><th>Good for</th></tr></thead>
+  <tbody>
+    <tr><td>Landscape screen</td><td>1920 × 1080</td><td>Presenting and reading on screen</td></tr>
+    <tr><td>A4 landscape</td><td>297 × 210 mm</td><td>Printing in Europe and most of the world</td></tr>
+    <tr><td>US Letter landscape</td><td>11 × 8.5 in</td><td>Printing in the US</td></tr>
+  </tbody>
+</table>
+<p>Most brand books are read on screen now, so 1920 × 1080 is a safe start.</p>
+
+<h2>2. Set margins and a grid</h2>
+<ol>
+  <li>Make the first frame and add a layout grid with 12 columns.</li>
+  <li>Set the margin and gutter. A margin of about 5% of the width works well.</li>
+  <li>Save the grid as a style, so every page uses the same one.</li>
+</ol>
+
+<h2>3. Make the styles</h2>
+<ul>
+  <li><b>Text styles.</b> A title, a heading, body text and a small caption. Four is enough.</li>
+  <li><b>Colour styles or variables.</b> One for each brand colour, plus text and background.</li>
+  <li><b>Use them everywhere.</b> Then changing a colour or font changes every page at once.</li>
+</ul>
+
+<h2>4. Design three page templates</h2>
+<ul>
+  <li><b>Cover.</b> The brand name, the logo and the date or version.</li>
+  <li><b>Section divider.</b> A big title for Logo, Colour, Type and so on.</li>
+  <li><b>Content page.</b> A heading, room for the example and a short rule. Add the brand name and page number as a footer.</li>
+</ul>
+<p>Make the footer a component, so changing it once updates every page.</p>
+
+<h2>5. Fill the sections in order</h2>
+<figure><img src="/img/guides/transit-contents.webp" width="960" height="540" alt="Contents page of a brand book: overview, logo, colour, typography, graphic elements, corporate assets, photography, applications" loading="lazy"><figcaption>A contents page that sets the order of the sections</figcaption></figure>
+<p>Start with the logo, then colour, type and imagery, and end with examples. Duplicate the content page for each topic, so the layout stays consistent. One idea per page is easier to follow than a crowded spread.</p>
+
+<h2>6. Export and share</h2>
+<ol>
+  <li>Name the frames in order, such as 01 Cover, 02 Contents.</li>
+  <li>Select all the frames and export them as one PDF.</li>
+  <li>Open the PDF and check every page before you send it.</li>
+  <li>Add a version and a date on the cover, so everyone knows which copy is current.</li>
+</ol>
+<p>Send the PDF with the <a href="/guides/client-logo-package/">logo package</a>, so the client has the rules and the files together.</p>
+
+<h2>Build it with Brandfig</h2>
+<p>The <a href="/guidelines/">Guidelines tool in Brandfig</a> builds the brand book from your logos, colours and type, in twelve templates. Choose the pages you need, put them in order and lock the ones you’ve finished. There’s also a one-pager.</p>
+{loop}
+<p>Every page is normal Figma layers. When an asset changes, build again and the pages update, apart from the ones you locked. Save the result as one PDF.</p>
+''',
+  'faq': [
+    ('Can you make a brand book in Figma?', 'Yes. Figma has the layout grids, text and colour styles, components and PDF export a brand book needs.'),
+    ('What size should a brand book be?', '1920 × 1080 for reading on screen. A4 or US Letter landscape if it will be printed.'),
+    ('How many pages should a brand book have?', 'As many as the brand needs. One page for a small brand, 10 to 20 for most businesses, more for large teams.'),
+    ('How do I export a brand book from Figma as a PDF?', 'Select all the page frames in order and export them as PDF. Check the file before sending it.'),
+    ('Is a brand book the same as brand guidelines?', 'Usually, yes. Some studios use brand book for a longer version that includes the story and values.'),
   ],
 }]
 CATS = ['Logo design', 'Logo presentations', 'Brand guidelines', 'Bento grids', 'Logo files']   # shown once it has a guide

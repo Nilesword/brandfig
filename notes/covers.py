@@ -168,8 +168,94 @@ def guidelines():
         if i == 4: o += ''.join(rect(e-74-j*88, m-46, 74, 92, RING, 12) for j in range(3))
     return o + cursor(x0+92, y0+3*(h+g)+h/2+40, 4.2)
 
+def presentation():
+    # the deck as a flow: the brief, three concepts shown the same way, one chosen
+    SKY, NODE, LINE, o = '#7cc4ff', '#2a2a30', '#45454f', ''
+    def wire(x1, y1, x2, y2, lit=False):
+        d = (x2-x1)*.5
+        return f'<path d="M{x1} {y1}C{x1+d} {y1} {x2-d} {y2} {x2} {y2}" stroke="{SKY if lit else LINE}" stroke-width="{7 if lit else 4}"/>'
+    def glyph(k, cx, cy, r, f):                         # three sample marks: circle, square, triangle
+        if k == 0: return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{f}"/>'
+        if k == 1: return rect(cx-r*.88, cy-r*.88, r*1.76, r*1.76, f, r*.3)
+        return f'<path d="M{cx} {cy-r}L{cx+r*1.05} {cy+r*.8}H{cx-r*1.05}z" fill="{f}" stroke="{f}" stroke-width="{r*.3}" stroke-linejoin="round"/>'
+    brief = (70, 470, 250, 260)
+    cons = [(430, 150+i*320, 340, 260) for i in range(3)]
+    pick = (880, 470, 250, 260)
+    mid = lambda n: n[1]+n[3]/2
+    L = 1
+    for i, c in enumerate(cons):
+        o += wire(brief[0]+brief[2], 600, c[0], mid(c), i == L) + wire(c[0]+c[2], mid(c), pick[0], 600, i == L)
+    o += rect(*brief, NODE, 28) + ''.join(rect(110, 556+j*40, (150, 170, 110, 140)[j], 18, '#5a5a66', 9) for j in range(4))
+    o += text(110, 530, 'Brief', 44, WHITE)
+    for i, c in enumerate(cons):
+        on = i == L
+        o += rect(*c, SKY if on else NODE, 28)
+        for j in range(3):                              # the same pages for every concept
+            o += rect(c[0]+30+j*96, c[1]+c[3]-74, 82, 46, (INK if on else '#3c3c45'), 10)
+        o += glyph(i, c[0]+c[2]/2, c[1]+96, 58, INK if on else WHITE)
+    o += rect(*pick, SKY, 28) + glyph(1, 1005, 560, 54, INK) + text(1005, 690, 'Chosen', 46, INK, 600, 'middle')
+    return o + f'<circle cx="{brief[0]+brief[2]}" cy="600" r="13" fill="{SKY}" stroke="{GROUND}" stroke-width="6"/><circle cx="{pick[0]}" cy="600" r="13" fill="{SKY}" stroke="{GROUND}" stroke-width="6"/>'
+
+def bento():
+    # one frame split into tiles, each labelled with what it shows
+    SUN, NODE, o = '#ffd23f', '#2a2a30', ''
+    x0, y0, g = 120, 170, 24
+    W2, H2 = 960, 860
+    c, r = (W2-2*g)/3, (H2-3*g)/4
+    tiles = [(0, 0, 2, 2, 'Logo'), (2, 0, 1, 1, 'Colours'), (2, 1, 1, 1, 'Type'), (0, 2, 1, 2, 'Construction'), (1, 2, 1, 1, 'Icon'), (2, 2, 1, 2, 'Image'), (1, 3, 1, 1, 'Pattern')]
+    for i, j, w, h, n in tiles:
+        x, y, tw, th = x0+i*(c+g), y0+j*(r+g), w*c+(w-1)*g, h*r+(h-1)*g
+        on = n == 'Logo'
+        o += rect(x, y, tw, th, SUN if on else NODE, 26) + text(x+30, y+56, n, 38, INK if on else '#a6a6b0', 600)
+        cx, cy = x+tw/2, y+th/2+20
+        f = INK if on else '#5a5a66'
+        if n == 'Logo': o += f'<circle cx="{cx-70}" cy="{cy}" r="96" fill="{INK}"/><circle cx="{cx+70}" cy="{cy}" r="96" fill="none" stroke="{INK}" stroke-width="26"/>'
+        if n == 'Colours': o += ''.join(f'<circle cx="{x+60+k*62}" cy="{cy+12}" r="26" fill="{q}"/>' for k, q in enumerate((SUN, WHITE, '#5a5a66', INK)))
+        if n == 'Type': o += text(x+30, cy+50, 'Aa', 96, WHITE, 600)
+        if n == 'Construction': o += f'<circle cx="{cx}" cy="{cy}" r="88" stroke="{f}" stroke-width="4"/><path d="M{x+20} {cy}H{x+tw-20}M{cx} {y+90}V{y+th-30}" stroke="{f}" stroke-width="4"/>'
+        if n == 'Icon': o += rect(cx-46, cy-26, 92, 92, '#5a5a66', 22)
+        if n == 'Image': o += f'<path d="M{x+30} {y+th-40}l80-110 52 62 36-40 76 88z" fill="#5a5a66"/><circle cx="{x+tw-70}" cy="{cy-60}" r="24" fill="#5a5a66"/>'
+        if n == 'Pattern': o += ''.join(f'<circle cx="{x+50+k*50}" cy="{cy+18}" r="14" fill="#5a5a66"/>' for k in range(5))
+    return o + rect(x0-14, y0-14, W2+28, H2+28, 'none', 34, f'stroke="{SUN}" stroke-width="4" stroke-dasharray="14 10"')
+
+def label(cx, cy, s, size, bg, fg, padx=24, h=None):
+    # a pill sized to its text, the text centred on both axes (measured with Geist SemiBold)
+    from PIL import ImageFont
+    f = ImageFont.truetype('fonts/geist-600.woff2', size)
+    w = f.getlength(s)+2*padx
+    h = h or round(size*1.8)
+    top, bottom = f.getbbox('H')[1], f.getbbox('H')[3]
+    return rect(cx-w/2, cy-h/2, w, h, bg, h/2) + text(cx, cy+(bottom-top)/2, s, size, fg, 600, 'middle'), w
+
+def brandbook():
+    # one page, set up: margins, columns, a heading, the footer and its page number, each labelled
+    CORAL, PAGE, o = '#ff8fa3', '#f4f1ec', ''
+    w, h, m = 1000, 560, 56
+    x, y = 600-w/2, 600-h/2+10
+    o += rect(x+32, y-40, w, h, '#3a3a42', 20) + rect(x+16, y-20, w, h, '#55555f', 20) + rect(x, y, w, h, PAGE, 20)
+    g = 16
+    cw = (w-2*m-11*g)/12
+    col = lambda k: x+m+k*(cw+g)
+    o += ''.join(rect(col(k), y+m, cw, h-2*m, CORAL, 4, 'opacity=".16"') for k in range(12))
+    o += rect(x+m, y+m, w-2*m, h-2*m, 'none', 0, f'stroke="{CORAL}" stroke-width="3" stroke-dasharray="10 8"')
+    o += text(x+m+24, y+m+84, 'Colour', 62, INK, 600)
+    sw = (w-2*m-48-3*16)/4
+    o += ''.join(rect(x+m+24+k*(sw+16), y+m+124, sw, 200, q, 14) for k, q in enumerate((CORAL, INK, '#c9c4bb', '#ffffff')))
+    fy = y+h-m-44                                       # footer line: brand name left, page number right, inside the margin
+    o += rect(x+m+24, fy-7, 150, 14, '#c9c4bb', 7) + text(x+w-m-24, fy+11, '12', 30, INK, 600, 'end')
+    LH, top, bot = 56, y-150, y+h+130
+    def tag(tx, ty, s, row):                            # vertical leader from the pill's middle to a dot on the element
+        cy = top if row == 'top' else bot
+        pill, pw = label(tx, cy, s, 30, CORAL, INK)
+        edge = cy+LH/2 if row == 'top' else cy-LH/2
+        return f'<path d="M{tx} {edge}V{ty}" stroke="{CORAL}" stroke-width="3"/><circle cx="{tx}" cy="{ty}" r="9" fill="{CORAL}" stroke="{PAGE}" stroke-width="4"/>' + pill
+    o += tag(x+m, y+m, 'Margins', 'top') + tag(col(8)+cw/2, y+m, 'Columns', 'top')
+    o += tag(x+m+99, fy+7, 'Footer', 'bottom') + tag(x+w-m-43, fy+30, 'Page number', 'bottom')
+    return o
+
 COVERS = {'export-logo-files-from-figma': export, 'logo-construction-grid-in-figma': construction, 'client-logo-package': package,
-          'logo-clear-space-and-minimum-size': clear, 'what-to-include-in-brand-guidelines': guidelines}
+          'logo-clear-space-and-minimum-size': clear, 'what-to-include-in-brand-guidelines': guidelines,
+          'how-to-present-logo-concepts': presentation, 'brand-bento-grid-in-figma': bento, 'brand-book-in-figma': brandbook}
 
 if __name__ == '__main__':
     tmp = tempfile.mkdtemp().replace('\\', '/')

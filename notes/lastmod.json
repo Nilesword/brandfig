@@ -4,36 +4,36 @@
   "2026-11-30"
  ],
  "/logo/": [
-  "0bee6277bcfc",
-  "2026-11-30"
+  "1e644e85799a",
+  "2026-12-01"
  ],
  "/concepts/": [
-  "fa831e189782",
-  "2026-11-30"
+  "32b8f78c3fa2",
+  "2026-12-01"
  ],
  "/guidelines/": [
-  "fc9d6530f599",
-  "2026-11-30"
+  "9b61aa176740",
+  "2026-12-01"
  ],
  "/bento/": [
-  "b5c932a619ae",
-  "2026-11-30"
+  "1170f5f18c2b",
+  "2026-12-01"
  ],
  "/export/": [
   "09ea5d7e34e8",
   "2026-11-30"
  ],
  "/guides/": [
-  "240218b4f181",
-  "2026-11-30"
+  "1552699d5ca1",
+  "2026-12-01"
  ],
  "/guides/export-logo-files-from-figma/": [
   "959d4721a995",
   "2026-11-30"
  ],
  "/guides/logo-construction-grid-in-figma/": [
-  "10d37b68d361",
-  "2026-11-30"
+  "33acba7d56d7",
+  "2026-12-01"
  ],
  "/guides/client-logo-package/": [
   "43795a1d955d",
@@ -44,8 +44,8 @@
   "2026-11-30"
  ],
  "/guides/what-to-include-in-brand-guidelines/": [
-  "a70398414401",
-  "2026-11-30"
+  "f9a757ed7524",
+  "2026-12-01"
  ],
  "/terms.html": [
   "67c464a05154",
@@ -58,5 +58,17 @@
  "/refund.html": [
   "c133efbb5588",
   "2026-11-30"
+ ],
+ "/guides/how-to-present-logo-concepts/": [
+  "85cfe7b56669",
+  "2026-12-01"
+ ],
+ "/guides/brand-bento-grid-in-figma/": [
+  "194f68a53c98",
+  "2026-12-01"
+ ],
+ "/guides/brand-book-in-figma/": [
+  "14046411e415",
+  "2026-12-01"
  ]
 }
