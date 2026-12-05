@@ -346,14 +346,33 @@ def grids():
 
 
 def scale():
-    # the same ring made bigger two ways: resized keeps the old stroke, scaled keeps the logo
-    GREEN, o = '#6ee7a0', ''
-    def ring(cx, cy, r, w, f): return f'<circle cx="{cx}" cy="{cy}" r="{r-w/2}" stroke="{f}" stroke-width="{w}"/>'
-    r0, w0, R = 64, 22, 160                             # the scaled stroke keeps the small ring's ratio
-    o += ring(150, 600, r0, w0, WHITE) + selection(150-r0-6, 600-r0-6, 2*r0+12, 2*r0+12)
-    o += f'<path d="M262 600h64m-22-22 22 22-22 22" stroke="#5a5a66" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-    o += ring(560, 600, R, w0, '#8b8b96') + ring(930, 600, R, w0*R/r0, GREEN)
-    o += label(560, 840, 'Resize', 34, '#2f2f36', WHITE)[0] + label(930, 840, 'Scale (K)', 34, GREEN, INK)[0]
+    # the Scale tool: a small logo grows from its corner, strokes and corners growing with it
+    GREEN, GHOST, o = '#6ee7a0', '#4a4a54', ''
+    def logo(x, y, w, f, dash=False):                   # sample mark: a rounded tile with a ring and a bar, all strokes
+        k = w/100
+        d = f' stroke-dasharray="{6*k} {5*k}"' if dash else ''
+        sw = 7*k
+        return (f'<rect x="{x+sw/2}" y="{y+sw/2}" width="{w-sw}" height="{w-sw}" rx="{24*k}" stroke="{f}" stroke-width="{sw}"{d}/>'
+                f'<circle cx="{x+50*k}" cy="{y+42*k}" r="{19*k}" stroke="{f}" stroke-width="{sw}"{d}/>'
+                f'<path d="M{x+28*k} {y+76*k}H{x+72*k}" stroke="{f}" stroke-width="{sw}" stroke-linecap="round"{d}/>')
+    x0, y0, s0 = 90, 120, 150                           # the original, small
+    x1, y1, s1 = 330, 330, 600                          # scaled: same proportions, strokes and corners
+    k = s1/100
+    o += logo(x0, y0, s0, '#8b8b96')
+    o += f'<path d="M{x0+s0+16} {y0+s0+16}L{x1-24} {y1-24}" stroke="{GHOST}" stroke-width="3" stroke-dasharray="10 10"/>'
+    o += logo(x1, y1, s1, GREEN)
+    o += selection(x1, y1, s1, s1)
+    o += label(x1+s1/2, y1+s1+52, f'{s1} × {s1}', 28, BLUE, WHITE, 16, 44)[0]
+    o += cursor(x1+s1+12, y1+s1+12, 4.4)
+    o += rect(x1+s1+46, y1+s1-34, 58, 58, WHITE, 12) + text(x1+s1+75, y1+s1+7, 'K', 34, INK, 600, 'middle')
+    def note(ty, s, ax, ay):                            # pill on the right, a straight leader to a dot on the edge
+        pill, pw = label(1070, ty, s, 28, '#2f2f36', WHITE)
+        return f'<path d="M{1070-pw/2} {ty}H{ax}V{ay}" stroke="{GREEN}" stroke-width="3" fill="none"/><circle cx="{ax}" cy="{ay}" r="9" fill="{GREEN}" stroke="{GROUND}" stroke-width="4"/>' + pill
+    # dots sit on the middle of each stroke: the tile's top-right corner arc, and the ring's right side
+    sw, rx = 7*k, 24*k
+    cxr, cyr = x1+s1-sw/2-rx+(rx-sw/2)*0.7071+sw/2*0.7071, y1+sw/2+rx-(rx-sw/2)*0.7071-sw/2*0.7071
+    o += note(y1+20, 'Corners', x1+s1-sw/2-(rx-sw/2)*(1-0.7071), y1+sw/2+(rx-sw/2)*(1-0.7071))
+    o += note(y1+42*k, 'Strokes', x1+69*k, y1+42*k)
     return o
 
 COVERS = {'export-logo-files-from-figma': export, 'logo-construction-grid-in-figma': construction, 'client-logo-package': package,

@@ -223,3 +223,6 @@ is untouched until the owner says to ship; nothing committed.
 - 2026-12-05 from Search Console queries: "Brand Fig" as alternateName (Organization and app); export guide title leads with
   "Figma to EPS and AI"; package guide says "logo deliverables" and its folder section is "an example"; clear space guide says
   "minimum logo size" and has "How much detail a logo can have"; new guide scale-logo-in-figma (German query "vektorlogo figma skalieren").
+- 2026-12-05: favicon is now the "bfig" logo (owner retired the mark): favicon.ico (16/32/48), img/favicon-32/48/192/512.png
+  (rounded corners), img/apple-touch-icon.png (square, iOS rounds it). Made from brandfig-social/brand/bfig-linkedin-400.png
+  (a 400 px raster; redo from a vector when there is one). Organization logo in structured data: img/favicon-512.png.

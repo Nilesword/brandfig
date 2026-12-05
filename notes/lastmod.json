@@ -1,86 +1,86 @@
 {
  "/": [
-  "2c6f8bab8367",
+  "9a054ee9cb7b",
   "2026-12-05"
  ],
  "/logo/": [
-  "465247fe2dd3",
+  "51ada78163f6",
   "2026-12-05"
  ],
  "/concepts/": [
-  "32b8f78c3fa2",
-  "2026-12-01"
+  "6c0cff9a5e29",
+  "2026-12-05"
  ],
  "/guidelines/": [
-  "9b61aa176740",
-  "2026-12-01"
+  "47a1eb0bc15f",
+  "2026-12-05"
  ],
  "/bento/": [
-  "1170f5f18c2b",
-  "2026-12-01"
+  "36a23ff0f86d",
+  "2026-12-05"
  ],
  "/export/": [
-  "e7b4198099b4",
+  "2576b0f4c8a0",
   "2026-12-05"
  ],
  "/guides/": [
-  "d42af030bd44",
+  "38113838cc4b",
   "2026-12-05"
  ],
  "/guides/export-logo-files-from-figma/": [
-  "5eb9fca4e7be",
+  "2724ee6506e5",
   "2026-12-05"
  ],
  "/guides/logo-construction-grid-in-figma/": [
-  "8ce7a0acfb79",
+  "5b31c7014e8e",
   "2026-12-05"
  ],
  "/guides/client-logo-package/": [
-  "8d2415569d33",
+  "1adf80f84177",
   "2026-12-05"
  ],
  "/guides/logo-clear-space-and-minimum-size/": [
-  "4bd539400bd0",
+  "2c6671432a73",
   "2026-12-05"
  ],
  "/guides/what-to-include-in-brand-guidelines/": [
-  "cd3ef7004fd6",
+  "80b4fae34d52",
   "2026-12-05"
  ],
  "/terms.html": [
-  "67c464a05154",
-  "2026-11-30"
+  "c857a003316c",
+  "2026-12-05"
  ],
  "/privacy.html": [
-  "0c53b754ae3a",
-  "2026-11-30"
+  "dd2e0ec85d78",
+  "2026-12-05"
  ],
  "/refund.html": [
-  "c133efbb5588",
-  "2026-11-30"
+  "f36ad455dc20",
+  "2026-12-05"
  ],
  "/guides/how-to-present-logo-concepts/": [
-  "91424df8bc8a",
+  "e949447e7237",
   "2026-12-05"
  ],
  "/guides/brand-bento-grid-in-figma/": [
-  "c057a437317b",
+  "45143d368728",
   "2026-12-05"
  ],
  "/guides/brand-book-in-figma/": [
-  "228a104b618b",
+  "eacf5ae169b5",
   "2026-12-05"
  ],
  "/guides/logo-lockup-in-figma/": [
-  "a4da78d6927a",
+  "5c8ae0beac91",
   "2026-12-05"
  ],
  "/guides/logo-file-formats/": [
-  "bbb38cdf75d7",
+  "0a9b2075e6aa",
   "2026-12-05"
  ],
  "/guides/which-logo-grid-to-use/": [
-  "ce070c0c0b19",
+  "dfdd3c98f3dd",
   "2026-12-05"
  ],
  "/illustrator/": [
@@ -88,7 +88,7 @@
   "2026-12-01"
  ],
  "/guides/scale-logo-in-figma/": [
-  "ae9e0fc3d012",
+  "11067aa65dd7",
   "2026-12-05"
  ]
 }

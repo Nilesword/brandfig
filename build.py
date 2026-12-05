@@ -149,7 +149,8 @@ def head(title, desc, path='/', ld=''):
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content="{desc}" />
-<link rel="icon" href="/img/mark.svg" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
 <link rel="canonical" href="https://getbrandfig.com{path}" />
 <meta name="theme-color" content="#0a0a0c" />
@@ -255,7 +256,7 @@ APP = {
     {'@type': 'Offer', 'name': 'Yearly', 'price': '56', 'priceCurrency': 'USD', 'url': YEARLY.replace('&amp;', '&'), 'description': '3-day free trial, then billed yearly'}],
   'publisher': {'@id': SITE + '/#org'}, 'author': {'@id': SITE + '/#nilesh'},
 }
-ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Brandfig', 'alternateName': 'Brand Fig', 'url': SITE + '/', 'logo': SITE + '/img/apple-touch-icon.png',
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Brandfig', 'alternateName': 'Brand Fig', 'url': SITE + '/', 'logo': SITE + '/img/favicon-512.png',
        'email': 'contact@getbrandfig.com', 'founder': {'@id': SITE + '/#nilesh'},
        'sameAs': [FIGMA, 'https://www.instagram.com/getbrandfig/', 'https://www.threads.net/@getbrandfig', 'https://www.linkedin.com/company/brandfig']}
 PERSON = {'@type': 'Person', '@id': SITE + '/#nilesh', 'name': 'Nilesh Shukla', 'alternateName': 'Nilesword', 'jobTitle': 'Brand designer', 'worksFor': {'@id': SITE + '/#org'}}
