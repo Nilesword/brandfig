@@ -177,7 +177,7 @@ def head(title, desc, path='/', ld=''):
     <a href="/#pricing">Pricing</a><a href="/guides/"{' class="here"' if path.startswith("/guides/") else ""}>Guides</a><a href="/#faq">FAQ</a>
   </div>
   <div class="right">
-    <a class="btn primary" href="{MONTHLY}">Try free for 3 days</a>
+    <a class="btn primary" href="{MONTHLY}"><span class="long">Try free for 3 days</span><span class="short">Try free</span></a>
     <details class="menu burger"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
       <div class="drop">{TOOLMENU}<a class="plain" href="/#pricing">Pricing</a><a class="plain" href="/guides/">Guides</a><a class="plain" href="/#faq">FAQ</a></div></details>
   </div>
@@ -190,7 +190,7 @@ BUTTONS_SOON = BUTTONS[:-6] + (f'<a class="btn ghost ai-btn" href="/illustrator/
                                f'<span class="btn soon" aria-label="Adobe Illustrator, coming soon">{AI_ICON}Adobe Illustrator<small>Coming soon</small></span></div>')
 
 FOOTER = f'''<footer class="footer wrap">
-  <div class="cta"><h2>Brand work, automated.</h2><p class="lead">Try every tool free for 3 days. Cancel anytime.</p>{BUTTONS}</div>
+  <div class="cta"><h2>Brand work, automated.</h2><p class="lead">Try every tool free for 3 days. Cancel anytime.</p>{BUTTONS_SOON}</div>
   <div class="cols">
     <div class="brand"><img src="/img/wordmark.svg" width="124" height="32" alt="Brandfig"><p>Automation for brand designers, inside {'Figma and Illustrator' if AI_LIVE else 'Figma'}.</p><a href="mailto:contact@getbrandfig.com">contact@getbrandfig.com</a></div>
     <div><p class="ct">Tools</p>{''.join(f'<a href="/{t[0]}/">{t[1]}</a>' for t in TOOLS)}</div>
@@ -400,7 +400,7 @@ def tool(t):
 <section class="tool-hero wrap">
   <h1><span class="eyebrow">{p['kicker']}</span> {h1}</h1>
   <p class="lead">{sub}</p>
-  {BUTTONS}
+  {BUTTONS_SOON}
   {loop(key, f'{name} tool at work')}
 </section>
 <section class="block wrap">

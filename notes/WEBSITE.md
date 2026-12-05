@@ -226,3 +226,6 @@ is untouched until the owner says to ship; nothing committed.
 - 2026-12-05: favicon is now the "bfig" logo (owner retired the mark): favicon.ico (16/32/48), img/favicon-32/48/192/512.png
   (rounded corners), img/apple-touch-icon.png (square, iOS rounds it). Made from brandfig-social/brand/bfig-linkedin-400.png
   (a 400 px raster; redo from a vector when there is one). Organization logo in structured data: img/favicon-512.png.
+- 2026-12-05: the Illustrator button (Coming soon, or Get it for Illustrator when AI_LIVE) now sits beside "Get it on Figma" everywhere: home, tool pages and the footer CTA on every page.
+- 2026-12-05: phone header (under 520 px): wordmark 26 px, the trial button says "Try free" (40 px tall, same as the menu button), 8 px gaps.
+- 2026-12-05: no blue tap highlight and no text selection when tapping buttons, tabs, menus and FAQ on phones (same fix as the old style.css, commit abfa320; it was lost in v2). Keyboard focus rings stay.

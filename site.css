@@ -7,7 +7,9 @@
   --ink: #0a0a0c; --text: #ededea; --quiet: #8b8b93; --ghost: #5c5c64; --blue: #133fff; --card: #141418; --raised: #1c1c20;
   --edge: max(32px, calc(50% - 600px)); --panel-w: 360px; --slide-w: 480px; --gap: 24px;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }   /* no blue flash when tapping on phones */
+/* tapping buttons, tabs and menus doesn't select their text (carried over from style.css, commit abfa320) */
+button, .btn, [role="tab"], summary, nav a, header a, .tabs, .filter, .faq summary { -webkit-user-select: none; user-select: none; }
 html { scroll-behavior: smooth; }
 body { background: var(--ink); color: var(--text); font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; line-height: 1.5; }
 [id] { scroll-margin-top: 96px; }   /* anchor jumps stop below the sticky bar */
@@ -31,6 +33,7 @@ img, video { display: block; max-width: 100%; }
 .nav .btn { padding: 12px 20px; font-size: 15px; }
 .nav .links { align-items: center; }
 .nav .right { display: flex; align-items: center; gap: 12px; }
+.nav .btn .short { display: none; }
 .menu { position: relative; }
 .menu summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; }
 .menu summary::-webkit-details-marker { display: none; }
@@ -236,5 +239,15 @@ section.block { padding-top: 160px; }
   section.block { padding-top: 104px; }
   .footer { padding-top: 104px; gap: 72px; }
   .bottom { flex-direction: column; }
+}
+/* small phones: one short button, even space between the wordmark, the button and the menu */
+@media (max-width: 520px) {
+  .nav { padding: 16px 0; }
+  .nav .mark img { height: 26px; width: auto; }
+  .nav .right { gap: 8px; }
+  .nav .btn { padding: 0 18px; height: 40px; font-size: 15px; }
+  .nav .btn .long { display: none; }
+  .nav .btn .short { display: inline; }
+  .burger summary { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .row { animation: none; } html { scroll-behavior: auto; } }
