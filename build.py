@@ -245,7 +245,7 @@ import json, re
 def ldjson(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>' + chr(10)
 APP = {
-  '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Brandfig', 'url': SITE + '/',
+  '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Brandfig', 'alternateName': 'Brand Fig', 'url': SITE + '/',
   'applicationCategory': 'DesignApplication', 'operatingSystem': ('Figma (web, macOS, Windows); ' + AI_VERSIONS) if AI_LIVE else 'Figma (web, macOS, Windows)',
   'description': SEO['/'][1], 'image': SITE + '/img/og.jpg', 'downloadUrl': FIGMA, 'installUrl': FIGMA,
   'featureList': ['Logo construction lines, circles and anchors', 'Base grids', 'Clear space and minimum sizes', 'Lockup guides',
@@ -255,7 +255,7 @@ APP = {
     {'@type': 'Offer', 'name': 'Yearly', 'price': '56', 'priceCurrency': 'USD', 'url': YEARLY.replace('&amp;', '&'), 'description': '3-day free trial, then billed yearly'}],
   'publisher': {'@id': SITE + '/#org'}, 'author': {'@id': SITE + '/#nilesh'},
 }
-ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Brandfig', 'url': SITE + '/', 'logo': SITE + '/img/apple-touch-icon.png',
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Brandfig', 'alternateName': 'Brand Fig', 'url': SITE + '/', 'logo': SITE + '/img/apple-touch-icon.png',
        'email': 'contact@getbrandfig.com', 'founder': {'@id': SITE + '/#nilesh'},
        'sameAs': [FIGMA, 'https://www.instagram.com/getbrandfig/', 'https://www.threads.net/@getbrandfig', 'https://www.linkedin.com/company/brandfig']}
 PERSON = {'@type': 'Person', '@id': SITE + '/#nilesh', 'name': 'Nilesh Shukla', 'alternateName': 'Nilesword', 'jobTitle': 'Brand designer', 'worksFor': {'@id': SITE + '/#org'}}
@@ -427,10 +427,10 @@ GUIDES = [{
   'cat': 'Logo files',
   'slug': 'export-logo-files-from-figma',
   'short': 'Export logo files from Figma',
-  'title': 'How to export logo files from Figma, with AI and EPS · Brandfig',
-  'desc': 'Export a logo from Figma as PNG, JPG, SVG and PDF, make AI and EPS files for print, and pick the right logo file for every job.',
+  'title': 'Figma to EPS and AI: how to export logo files from Figma · Brandfig',
+  'desc': 'Figma to EPS and AI: export a logo from Figma as PNG, JPG, SVG and PDF, make AI and EPS files for print, and pick the right file for every job.',
   'h1': 'How to export logo files from Figma, including AI and EPS',
-  'lead': 'Figma exports PNG, JPG, SVG and PDF. For AI and EPS, take the vector into Illustrator, or use a plugin that makes both inside Figma.',
+  'lead': 'Figma to EPS or AI isn’t built in: Figma exports PNG, JPG, SVG and PDF. Take the vector into Illustrator, or use a plugin that makes both inside Figma.',
   'published': '2026-11-25', 'modified': '2026-11-25',
   'body': '''
 <h2>Get the logo ready</h2>
@@ -575,9 +575,9 @@ GUIDES = [{
   'slug': 'client-logo-package',
   'short': 'Client logo package',
   'title': 'What to include in a client’s logo package · Brandfig',
-  'desc': 'A client logo package checklist: logo versions, colours, file formats, sizes, folder names and the note that tells clients which file to use.',
+  'desc': 'Logo deliverables checklist with an example package: logo versions, colours, file formats, sizes, folder names and the note on which file to use.',
   'h1': 'What to include in a client’s logo package',
-  'lead': 'Every logo version, in every colour it needs, as vector and pixel files. Sort them into clear folders and add one page that says which file goes where.',
+  'lead': 'The logo deliverables are every logo version, in every colour it needs, as vector and pixel files. Sort them into clear folders and add one page that says which file goes where.',
   'published': '2026-11-25', 'modified': '2026-11-25',
   'body': '''
 <p>Two months after handover, the sign maker wants an EPS, the web team wants an SVG, and the client has only kept a JPG from an email. A good package has the answer already in it.</p>
@@ -624,7 +624,7 @@ GUIDES = [{
 <p>PNG widths of 512, 1024 and 2048 px cover most jobs, and <a href=\"/guides/logo-file-formats/\">logo file formats explained</a> shows how to size files for print. For a favicon, add the mark at 16, 32 and 48 px, and simplify it if it fills in. Social networks often crop profile pictures to a circle, so centre the mark and leave room around it.</p>
 <p>If the client prints often, agree CMYK values and spot colours with the printer, and keep those print files in a folder of their own. Figma doesn’t export AI or EPS, so see <a href="/guides/export-logo-files-from-figma/">how to export logo files from Figma</a>.</p>
 
-<h2>Folders and file names</h2>
+<h2>Folders and file names: an example</h2>
 <p>Sort by version, then by format. A client looks for the mark first and the file type second.</p>
 <pre>Northwind
       Which file to use.pdf
@@ -679,9 +679,9 @@ GUIDES = [{
   'slug': 'logo-clear-space-and-minimum-size',
   'short': 'Logo clear space and minimum size',
   'title': 'Logo clear space and minimum size, in Figma · Brandfig',
-  'desc': 'Set logo clear space with a unit from the logo, find its minimum size for screen and print, and mark both in Figma.',
+  'desc': 'Set logo clear space with a unit from the logo, find the minimum logo size for screen and print, and decide how much detail a logo can have.',
   'h1': 'How to set logo clear space and minimum size in Figma',
-  'lead': 'Take a unit from the logo, such as its cap height, and keep that much space on every side. For minimum size, make the logo smaller until a detail fails, then go back up.',
+  'lead': 'Take a unit from the logo, such as its cap height, and keep that much space on every side. For the minimum logo size, make the logo smaller until a detail fails, then go back up.',
   'published': '2026-11-25', 'modified': '2026-11-25',
   'body': '''
 <p>You hand over a logo, and the next time you see it there’s a web address pushed against its edge. Or it’s on a pen, with the type filled in. Two small rules prevent most of that.</p>
@@ -732,6 +732,15 @@ GUIDES = [{
   <li><b>Say what to measure.</b> Write “24 px wide” or “24 px high”, not just 24 px.</li>
   <li><b>Plan what comes next.</b> Below the minimum, switch to the mark or a simpler version.</li>
   <li><b>Ask about the material.</b> Embroidery, engraving and vinyl have their own limits, so check with whoever makes it.</li>
+</ul>
+
+<h2>How much detail a logo can have</h2>
+<p>As much as still reads at its minimum size. Details smaller than that turn into noise, or disappear.</p>
+<ul>
+  <li><b>Test the smallest use first.</b> A favicon, a profile picture or an embroidered logo decides the detail, not the poster.</li>
+  <li><b>Keep gaps open.</b> A gap thinner than about a tenth of the logo’s height tends to fill in when it’s small or printed.</li>
+  <li><b>Give strokes weight.</b> Hairlines fade on screens and break up in print.</li>
+  <li><b>Make a simpler version when you need one.</b> A detailed full logo can have a simpler mark for small sizes. Keep them recognisably the same.</li>
 </ul>
 
 <h2>Mark it with Brandfig</h2>
@@ -1288,6 +1297,58 @@ GUIDES = [{
     ('What is the difference between a base grid and a construction grid?', 'A base grid comes first, to sketch on. A construction grid comes after, to show how the finished logo is built.'),
     ('Can I design a logo without a grid?', 'Yes. Expressive and hand-lettered marks often look better without one. A grid can still help tidy the details afterwards.'),
     ('How do I make a logo grid in Figma?', 'Use a layout grid for a square grid, or duplicate lines and rings at an even step for other grids. The <a href="/logo/">Logo tool</a> lays seven grids in a click.'),
+  ],
+}, {
+  'tool': 'logo',
+  'cat': 'Logo design',
+  'slug': 'scale-logo-in-figma',
+  'short': 'Scale a logo in Figma',
+  'title': 'How to scale a logo in Figma without changing it · Brandfig',
+  'desc': 'Resize a vector logo in Figma and keep it the same: the Scale tool, strokes and corners, constraints inside frames, and what to check after.',
+  'h1': 'How to scale a logo in Figma without changing it',
+  'lead': 'Use the Scale tool (K), not the resize handles. It scales strokes, corner radii and effects with the shape, so the logo looks the same at any size.',
+  'published': '2026-12-05', 'modified': '2026-12-05',
+  'body': '''
+<p>You make the logo twice as big, and the outline looks thin, the rounded corners look sharp and the shadow looks tiny. Nothing is wrong with the logo. Figma resized the shape but kept those values as they were.</p>
+
+<h2>Why a logo changes when you resize it</h2>
+<p>When you drag the resize handles or type a new width, Figma changes the size of the shapes. Stroke weight, corner radius, effects and text size stay the same numbers. A 4 px outline on a logo 100 px wide is heavy. On the same logo at 1000 px wide, it’s a hairline.</p>
+
+<h2>Use the Scale tool</h2>
+<ol>
+  <li>Select the logo, or the frame or group it’s in.</li>
+  <li>Press K for the Scale tool.</li>
+  <li>Drag a corner handle, or type the new width or height in the right panel. Width and height stay in proportion.</li>
+</ol>
+<p>Everything scales together: shapes, strokes, corners, effects and text. Press V to go back to the Move tool.</p>
+
+<h2>Or turn strokes into shapes</h2>
+<p>If a logo will be resized often, outline its strokes once: select the paths and choose Outline stroke from the right-click menu. The strokes become filled shapes, so they scale with everything else. Do it on a copy, and keep the version with live strokes for editing.</p>
+
+<h2>Logos inside frames: constraints</h2>
+<p>When a logo sits in a frame that gets resized, its constraints decide what happens. Set the logo’s constraints to <b>Scale</b> in the right panel, for both directions, and it grows and shrinks with the frame in proportion. Left, right or centre keep it the same size.</p>
+
+<h2>Check it after scaling</h2>
+<ul>
+  <li><b>Proportions.</b> Width divided by height should be the same as before.</li>
+  <li><b>Stroke weight.</b> Compare it with the original at the same zoom.</li>
+  <li><b>Whole pixels on screen.</b> For pixel files, use sizes that land on whole pixels, so edges stay sharp.</li>
+  <li><b>Small sizes.</b> Below the <a href="/guides/logo-clear-space-and-minimum-size/">minimum logo size</a>, switch to the mark or a simpler version instead of shrinking further.</li>
+</ul>
+
+<h2>Exporting at a different size</h2>
+<p>To export a bigger or smaller file, you don’t need to resize the logo at all. In the Export panel, set a scale such as 2x or a width such as 2400w, and Figma scales everything in the file it writes. See <a href="/guides/logo-file-formats/">logo file formats</a> for the sizes print and screens need.</p>
+
+<h2>Keep construction in step</h2>
+<p>If the logo has a construction drawn over it, scale the logo and its construction together, or draw it again. In the <a href="/logo/">Logo tool in Brandfig</a>, turn on Redraw when the logo changes and the construction follows the logo.</p>
+{loop}
+''',
+  'faq': [
+    ('How do I scale a logo in Figma without changing the stroke?', 'Use the Scale tool: press K, then drag a corner or type a new size. Strokes, corners and effects scale with the shape.'),
+    ('Why does my logo look thinner when I make it bigger in Figma?', 'The resize handles change the shape’s size but keep the stroke weight. Use the Scale tool (K), or outline the strokes first.'),
+    ('How do I keep a logo’s proportions in Figma?', 'The Scale tool keeps width and height in proportion. With the Move tool, hold Shift while dragging a corner.'),
+    ('How do I make a logo resize with its frame?', 'Set the logo’s constraints to Scale for both directions in the right panel.'),
+    ('Do I need to resize a logo to export it bigger?', 'No. Set a scale or a width in the Export panel, such as 2x or 2400w, and Figma exports it at that size.'),
   ],
 }]
 CATS = ['Logo design', 'Logo presentations', 'Brand guidelines', 'Bento grids', 'Logo files']   # shown once it has a guide

@@ -220,3 +220,6 @@ is untouched until the owner says to ship; nothing committed.
   which logo grid to use. Subjects from Akrivi's Learn list; our angle: Figma steps, sizing by shape, Figma has no PPI setting.
 - 2026-12-01: Illustrator launch prepared behind `AI_LIVE` in build.py (off). Everything it changes and what's left:
   `notes/ILLUSTRATOR-LAUNCH.md`.
+- 2026-12-05 from Search Console queries: "Brand Fig" as alternateName (Organization and app); export guide title leads with
+  "Figma to EPS and AI"; package guide says "logo deliverables" and its folder section is "an example"; clear space guide says
+  "minimum logo size" and has "How much detail a logo can have"; new guide scale-logo-in-figma (German query "vektorlogo figma skalieren").

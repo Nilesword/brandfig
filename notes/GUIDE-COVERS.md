@@ -38,6 +38,7 @@ Every guide on /guides/ gets a cover before it is shown to the owner. All covers
 | Logo lockups | A horizontal lockup, measured: mark height, cap height, the gap as one unit | Halo, violet | Live 1 Dec 2026 |
 | Logo file formats | One printed inch at 72 PPI, at 300 PPI, and as a vector | No brand, teal | Live 1 Dec 2026 |
 | Which logo grid | Choose by shape: a square, a triangle and a ring, each on its own grid | No brand, cyan | Live 1 Dec 2026 |
+| Scale a logo in Figma | One ring made bigger two ways: resized (thin stroke) and scaled (K) | No brand, green | Live 5 Dec 2026 |
 
 ## Rejected, don't repeat
 - Crops of the Community images (25 Nov 2026): "copy pasting our design".

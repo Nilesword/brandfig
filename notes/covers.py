@@ -344,10 +344,23 @@ def grids():
         o += label(cx, y+t+70, n, 34, '#2f2f36', WHITE)[0]
     return o
 
+
+def scale():
+    # the same ring made bigger two ways: resized keeps the old stroke, scaled keeps the logo
+    GREEN, o = '#6ee7a0', ''
+    def ring(cx, cy, r, w, f): return f'<circle cx="{cx}" cy="{cy}" r="{r-w/2}" stroke="{f}" stroke-width="{w}"/>'
+    r0, w0, R = 64, 22, 160                             # the scaled stroke keeps the small ring's ratio
+    o += ring(150, 600, r0, w0, WHITE) + selection(150-r0-6, 600-r0-6, 2*r0+12, 2*r0+12)
+    o += f'<path d="M262 600h64m-22-22 22 22-22 22" stroke="#5a5a66" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    o += ring(560, 600, R, w0, '#8b8b96') + ring(930, 600, R, w0*R/r0, GREEN)
+    o += label(560, 840, 'Resize', 34, '#2f2f36', WHITE)[0] + label(930, 840, 'Scale (K)', 34, GREEN, INK)[0]
+    return o
+
 COVERS = {'export-logo-files-from-figma': export, 'logo-construction-grid-in-figma': construction, 'client-logo-package': package,
           'logo-clear-space-and-minimum-size': clear, 'what-to-include-in-brand-guidelines': guidelines,
           'how-to-present-logo-concepts': presentation, 'brand-bento-grid-in-figma': bento, 'brand-book-in-figma': brandbook,
-          'logo-lockup-in-figma': lockup, 'logo-file-formats': formats, 'which-logo-grid-to-use': grids}
+          'logo-lockup-in-figma': lockup, 'logo-file-formats': formats, 'which-logo-grid-to-use': grids,
+          'scale-logo-in-figma': scale}
 
 if __name__ == '__main__':
     tmp = tempfile.mkdtemp().replace('\\', '/')

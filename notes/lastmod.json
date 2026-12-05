@@ -1,11 +1,11 @@
 {
  "/": [
-  "cdf20ff17dbf",
-  "2026-12-01"
+  "2c6f8bab8367",
+  "2026-12-05"
  ],
  "/logo/": [
-  "5f617c8f31ad",
-  "2026-12-01"
+  "465247fe2dd3",
+  "2026-12-05"
  ],
  "/concepts/": [
   "32b8f78c3fa2",
@@ -20,32 +20,32 @@
   "2026-12-01"
  ],
  "/export/": [
-  "d35739bdf3aa",
-  "2026-12-01"
+  "e7b4198099b4",
+  "2026-12-05"
  ],
  "/guides/": [
-  "503cf4732300",
-  "2026-12-01"
+  "d42af030bd44",
+  "2026-12-05"
  ],
  "/guides/export-logo-files-from-figma/": [
-  "1dd46b0ea396",
-  "2026-12-01"
+  "5eb9fca4e7be",
+  "2026-12-05"
  ],
  "/guides/logo-construction-grid-in-figma/": [
-  "f89a9b5115b4",
-  "2026-12-01"
+  "8ce7a0acfb79",
+  "2026-12-05"
  ],
  "/guides/client-logo-package/": [
-  "b6f546641b6f",
-  "2026-12-01"
+  "8d2415569d33",
+  "2026-12-05"
  ],
  "/guides/logo-clear-space-and-minimum-size/": [
-  "7d4f7e7419a1",
-  "2026-12-01"
+  "4bd539400bd0",
+  "2026-12-05"
  ],
  "/guides/what-to-include-in-brand-guidelines/": [
-  "f9a757ed7524",
-  "2026-12-01"
+  "cd3ef7004fd6",
+  "2026-12-05"
  ],
  "/terms.html": [
   "67c464a05154",
@@ -60,31 +60,35 @@
   "2026-11-30"
  ],
  "/guides/how-to-present-logo-concepts/": [
-  "85cfe7b56669",
-  "2026-12-01"
+  "91424df8bc8a",
+  "2026-12-05"
  ],
  "/guides/brand-bento-grid-in-figma/": [
-  "194f68a53c98",
-  "2026-12-01"
+  "c057a437317b",
+  "2026-12-05"
  ],
  "/guides/brand-book-in-figma/": [
-  "14046411e415",
-  "2026-12-01"
+  "228a104b618b",
+  "2026-12-05"
  ],
  "/guides/logo-lockup-in-figma/": [
-  "88d7a24f2302",
-  "2026-12-01"
+  "a4da78d6927a",
+  "2026-12-05"
  ],
  "/guides/logo-file-formats/": [
-  "77c2aa30c49d",
-  "2026-12-01"
+  "bbb38cdf75d7",
+  "2026-12-05"
  ],
  "/guides/which-logo-grid-to-use/": [
-  "55c9494472a6",
-  "2026-12-01"
+  "ce070c0c0b19",
+  "2026-12-05"
  ],
  "/illustrator/": [
   "226bda864fcf",
   "2026-12-01"
+ ],
+ "/guides/scale-logo-in-figma/": [
+  "ae9e0fc3d012",
+  "2026-12-05"
  ]
 }
