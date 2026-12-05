@@ -207,7 +207,7 @@ def loop(key, label, lazy=True):
             f'aria-label="{label}"></video></div>')
 
 SCRIPT = '''<script>
-// Sticky bar: tightens and lifts a shade once the page scrolls
+// Sticky bar: lifts a shade once the page scrolls (only the colour changes, never the height)
 const bar = document.querySelector('.bar');
 const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();

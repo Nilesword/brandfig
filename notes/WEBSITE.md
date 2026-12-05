@@ -229,3 +229,4 @@ is untouched until the owner says to ship; nothing committed.
 - 2026-12-05: the Illustrator button (Coming soon, or Get it for Illustrator when AI_LIVE) now sits beside "Get it on Figma" everywhere: home, tool pages and the footer CTA on every page.
 - 2026-12-05: phone header (under 520 px): wordmark 26 px, the trial button says "Try free" (40 px tall, same as the menu button), 8 px gaps.
 - 2026-12-05: no blue tap highlight and no text selection when tapping buttons, tabs, menus and FAQ on phones (same fix as the old style.css, commit abfa320; it was lost in v2). Keyboard focus rings stay.
+- 2026-12-05: the sticky bar no longer shrinks on scroll (padding 22 to 12 moved the page and made it flicker near the top). Fixed 16 px padding; only the background shade changes.

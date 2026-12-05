@@ -18,11 +18,11 @@ img, video { display: block; max-width: 100%; }
 .wrap { width: min(1200px, 100% - 64px); margin: 0 auto; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 
-/* nav: a sticky, solid bar (flat ink, no blur); it tightens and lifts a shade once the page scrolls */
+/* nav: a sticky, solid bar (flat ink, no blur); it lifts a shade once the page scrolls. Its height never changes:
+   a bar that shrinks on scroll moves the page, which flips it back, and it flickers near the top. */
 .bar { position: sticky; top: 0; z-index: 50; background: var(--ink); transition: background-color .2s; }
 .bar.scrolled { background: #111114; }
-.nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; transition: padding .2s; }
-.bar.scrolled .nav { padding: 12px 0; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
 .nav .links a, .nav .links summary { color: #b4b4ba; transition: color .15s; }
 .nav .links a:hover, .nav .links summary:hover, .nav .links summary.here, .nav .links a.here, .menu[open] > summary { color: #fff; }
 .nav .links .drop a, .burger .drop a { color: var(--text); }
